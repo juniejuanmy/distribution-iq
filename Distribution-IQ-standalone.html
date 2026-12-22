@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distribution IQ</title>
+<meta name="claude:search" content="Distribution IQ is a distribution opportunity and value-tracking app for a premium wine portfolio in South Korean premium off-trade, built on synthetic demonstration data. Users load monthly distributor files, clean and map them, value qualified distribution gaps in NSR and gross profit, assign commercial actions and track value realised. It opens with a plain-language guide for management, then a consulting-style executive dashboard on white and navy, with exhibit-numbered charts, takeaway titles with tabs, KPI figures, bar charts, editable registers and CSV exports. Also called a distribution gap analyser, opportunity register or route-to-market value tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#ffffff;--panel:#ffffff;--ink:#051c2c;--mute:#3b4a57;--rule:#aab5bf;--soft:#e4e9ee;--navy:#051c2c;--blue:#1f4ce6;--cyan:#0083c9;--grey:#7d8d9c;
+--acc:var(--blue);--acc2:var(--cyan);--alert:#b0101f;--ok:#0a6b4e;--warn:#8a5a00;--bad:var(--alert)}
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Source Sans 3",Arial,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+h1,h2,.finding{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.005em}
+h1{font-size:clamp(30px,4vw,42px)}
+h2{font-size:clamp(21px,2.3vw,27px);line-height:1.2;max-width:58em}
+h3{font-size:15px;font-weight:700;margin-bottom:10px;color:var(--ink)}
+.exh{font-size:13px;font-weight:700;color:var(--blue);margin:34px 0 4px}
+.src{font-size:13px;color:var(--mute);margin-top:12px;padding-top:8px;border-top:1px solid var(--rule)}
+p{margin:.3em 0}
+a{color:var(--acc)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(16px,3vw)}
+header{background:var(--bg);color:var(--ink);padding:22px 0 0}
+.navband{background:var(--navy);margin-top:18px}
+header .top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header .meta{color:var(--mute);font-size:14px}
+.synth{margin-top:10px;font-size:13px;color:var(--mute);border-left:3px solid var(--cyan);padding:2px 10px}
+.pill{font-size:13px;padding:3px 0;color:var(--mute);white-space:nowrap}
+nav{display:flex;gap:0;overflow-x:auto}
+nav button{background:none;border:0;color:#d6dee6;font:600 15px/1 inherit;padding:15px 18px;min-height:48px;cursor:pointer;border-top:4px solid transparent;white-space:nowrap;flex:none}
+nav button:hover{color:#fff;background:#0f2e45}
+nav button[aria-selected=true]{color:var(--navy);background:#fff;border-top-color:var(--blue)}
+nav button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+nav .b{display:inline-block;min-width:20px;padding:1px 6px;margin-left:6px;background:#c8102e;color:#fff;font-size:12px}
+nav .b:empty{display:none}
+.filters{background:#fff;border-bottom:2px solid var(--navy);z-index:5}
+@media(min-width:900px){.filters{position:sticky;top:0}}
+.filters .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;padding-block:10px;align-items:end}
+label.f{display:flex;flex-direction:column;font-size:13px;font-weight:600;color:var(--ink);gap:2px}
+select,input,textarea,button{font:inherit;color:inherit}
+select,input[type=text],input[type=number],input[type=date],input[type=month],input[type=search],textarea{background:var(--panel);border:1px solid var(--grey);border-radius:0;padding:7px 9px;font-size:16px;min-height:40px}
+input[type=number]{width:100%;max-width:120px}
+select:focus-visible,input:focus-visible,textarea:focus-visible,.btn:focus-visible,tr.click:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.btn{background:var(--navy);color:var(--bg);border:0;border-radius:0;padding:9px 14px;min-height:40px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--navy)}
+.btn.acc{background:var(--blue);color:#fff}
+.btn.sm{padding:5px 10px;min-height:34px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+main{padding:22px 0 60px}
+section.card{background:var(--panel);border:0;border-top:2px solid var(--navy);padding:14px 0 6px;margin-bottom:26px}
+.lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;margin-bottom:10px}
+.finding{font-size:clamp(24px,2.8vw,34px);line-height:1.18;color:var(--ink)}
+.finding em{font-style:normal;color:var(--blue)}
+.sub{color:var(--mute);font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:2px solid var(--navy);border-bottom:1px solid var(--rule);margin-bottom:22px}
+.kpi{background:var(--panel);padding:14px 16px 14px 0;border-right:1px solid var(--rule);margin-right:16px}.kpi:last-child{border-right:0}
+.kpis.two .kpi:nth-child(2n){border-right:0}
+.kpi .l{font-size:13.5px;font-weight:600;color:var(--ink)}
+.kpi .v{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(26px,2.8vw,34px);font-weight:600;line-height:1.1;margin:6px 0;color:var(--navy)}
+.kpi .n{font-size:13px;color:var(--mute)}
+.kpi.hot .v{color:var(--alert)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-bottom:12px}
+.sh .tag{font-size:13px;color:var(--mute);font-weight:600}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(90px,38%) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:14px;background:var(--soft);border-radius:0;position:relative;overflow:hidden}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--navy);border-radius:0}
+.bar .t i.hi{background:var(--blue)}
+.bar .t i.s2{background:var(--cyan)}
+.bar .t i.ghost{background:var(--grey)}
+.bar .x{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:700;color:var(--ink);text-align:left;font-size:13px;border-bottom:2px solid var(--navy);padding:6px 8px;white-space:nowrap}
+td{border-bottom:1px solid #cfd6dc;padding:7px 8px;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+tr.sel td{background:var(--soft)}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 7px;border-radius:0;border:1px solid var(--ink);white-space:nowrap}
+.chip.P1{background:var(--navy);color:var(--bg);border-color:var(--navy)}.chip.bad,.chip.High.sev{background:var(--alert);color:#fff;border-color:var(--alert)}
+.chip.P2{border-color:var(--blue);color:var(--blue)}.chip.warn,.chip.Medium.sev{border-color:var(--warn);color:var(--warn)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+.chip.est{border-style:dashed}
+.flag{color:var(--alert);font-weight:700}
+.muted{color:var(--mute)}
+.small{font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cols{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:10px;border-bottom:1px solid var(--ink)}
+.cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px;font-size:12px}
+.cols .c .st{display:flex;gap:2px;align-items:flex-end;height:100%;width:100%;justify-content:center}
+.cols .c .st i{display:block;width:40%;max-width:22px;background:var(--navy);border-radius:0}
+.cols .c .st i.s2{background:var(--cyan)}
+.xl{display:flex;gap:6px}.xl span{flex:1;text-align:center;font-size:12.5px;color:var(--ink)}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--ink);font-weight:600}.legend i{display:inline-block;width:10px;height:10px;border-radius:0;background:var(--navy);margin-right:5px}.legend i.s2{background:var(--cyan)}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.steps div{background:var(--soft);padding:10px;border-radius:0;font-size:13px}
+.steps div b{display:block;font-size:20px}
+.steps div.on{background:var(--navy);color:var(--bg)}
+.esc{border:1px solid var(--rule);border-left:4px solid var(--alert);border-radius:0;padding:12px 14px;margin-bottom:10px;background:var(--panel)}
+.esc.Medium{border-left-color:var(--warn)}.esc.Low{border-left-color:var(--rule)}
+.esc dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 12px;margin:8px 0;font-size:14px}
+.esc dt{color:var(--mute)}.esc dd{margin:0}
+.formula{font-variant-numeric:tabular-nums;background:var(--soft);border-radius:0;padding:10px 12px;font-size:14px}
+.formula div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dashed var(--rule)}
+.formula div:last-child{border:0;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20;padding:3vh 12px;overflow-y:auto}
+.modal.open{display:block}
+.modal .box{background:var(--bg);max-width:980px;margin:0 auto;border-radius:0;border-top:4px solid var(--navy);padding:20px;position:relative}
+.modal .x{position:absolute;top:10px;right:10px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;z-index:30;display:none;max-width:90vw}
+.drop{border:2px dashed var(--rule);border-radius:6px;padding:18px;text-align:center}
+.drop.on{border-color:var(--acc)}
+.assump{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.assump fieldset{border:1px solid var(--rule);border-radius:0;padding:10px 12px;margin:0}
+.assump legend{font-weight:700;font-size:14px;padding:0 4px}
+.assump .ar{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.assump .ar input,.assump .ar select{max-width:none;width:100%}
+.est{font-size:12px;color:var(--blue);font-weight:600}
+details summary{cursor:pointer;font-weight:600;padding:6px 0}
+.hide{display:none!important}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:8px 0 6px}
+.flow>div{padding:14px 14px 14px 0;border-top:4px solid var(--navy);margin-right:10px}
+.flow>div:nth-child(3),.flow>div:nth-child(4){border-top-color:var(--blue)}
+.flow>div:nth-child(5),.flow>div:nth-child(6){border-top-color:var(--cyan)}
+.flow b{display:block;font-size:15px;margin-bottom:4px}.flow span{font-size:14px;color:var(--mute)}
+.flow .n{font-family:"Source Serif 4",Georgia,serif;font-size:26px;color:var(--navy);display:block}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0;border-top:2px solid var(--navy)}
+.qs div{padding:14px 16px 14px 0;border-right:1px solid var(--rule);margin-right:16px}.qs div:last-child{border:0}
+.qs b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:18px;font-weight:600;line-height:1.25;margin-bottom:6px}
+.qs span{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.lead{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar .t i{transition:width .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Distribution IQ</h1>
+        <div class="meta">Distribution opportunity &amp; value intelligence · South Korea · Premium off-trade · Bin 389, Bin 407 · AUD · Monthly</div>
+      </div>
+      <span class="pill" id="store">Storage: connecting…</span>
+    </div>
+    <div class="synth">Demonstration build: every outlet, sale and financial figure is synthetic and illustrative. Not actual market or company performance.</div>
+  </div>
+  <div class="navband"><div class="wrap">
+    <nav id="tabs" role="tablist">
+      <button role="tab" data-t="about">About this tool</button>
+      <button role="tab" data-t="overview">Executive overview</button>
+      <button role="tab" data-t="market">Market intelligence</button>
+      <button role="tab" data-t="ingest">Monthly ingestion</button>
+      <button role="tab" data-t="valuation">Valuation</button>
+      <button role="tab" data-t="actions">Action centre<span class="b" id="escB"></span></button>
+      <button role="tab" data-t="tracking">Performance tracking</button>
+    </nav>
+  </div></div>
+</header>
+<div class="filters"><div class="wrap" id="filters"></div></div>
+<main><div class="wrap" id="view"><p>Loading Distribution IQ…</p></div></main>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><button class="btn ghost sm x" id="mclose">Close</button><div id="mbody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* Distribution IQ engine. Pure functions, no DOM.
+   Synthetic Korea demo data, distribution classification, opportunity valuation,
+   stage tracking, escalations and distributor-file ingestion.
+   ALL DATA GENERATED HERE IS SYNTHETIC AND ILLUSTRATIVE. */
+(function (G) {
+'use strict';
+
+const SKUS = ['BIN389', 'BIN407'];
+const MONTHS = ['2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11'];
+const HIST = MONTHS.slice(0, 9);          // Feb–Oct 2026 pre-loaded history
+const DEMO_MONTH = '2026-11';             // messy demo distributor file
+const MARKET = 'South Korea', CHANNEL = 'Premium off-trade', DIST = 'Distributor K1 (synthetic)';
+
+/* ---------- utilities ---------- */
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function addM(m, k) { let [y, mo] = m.split('-').map(Number); mo += k; while (mo > 12) { mo -= 12; y++; } while (mo < 1) { mo += 12; y--; } return y + '-' + String(mo).padStart(2, '0'); }
+function mdiff(a, b) { const [y1, m1] = a.split('-').map(Number), [y2, m2] = b.split('-').map(Number); return (y1 - y2) * 12 + (m1 - m2); }
+function median(a) { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; }
+const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+const r2 = x => Math.round(x * 100) / 100;
+const keyOf = (o, s) => o + '|' + s;
+const skuLabel = s => s === 'BIN389' ? 'Bin 389' : s === 'BIN407' ? 'Bin 407' : s;
+const otherSku = s => s === 'BIN389' ? 'BIN407' : 'BIN389';
+
+/* ---------- illustrative assumptions (editable in app) ---------- */
+const DEFAULT_ASSUMPTIONS = {
+  version: 1,
+  nsr: { BIN389: 48, BIN407: 55 },                 // AUD NSR per 750ml unit (ILLUSTRATIVE)
+  gp: { BIN389: 0.58, BIN407: 0.60 },              // GP margin on NSR (ILLUSTRATIVE)
+  units: { A: { BIN389: 150, BIN407: 96 }, B: { BIN389: 64, BIN407: 40 }, C: { BIN389: 24, BIN407: 15 } }, // fallback units/outlet/yr
+  unitsMethod: 'benchmark',                        // 'benchmark' (comparable outlets) or 'assumption'
+  minBench: 5,                                     // min comparable outlets for a benchmark
+  scaleMin: 0.8, scaleMax: 1.2,                    // attractiveness scaling band
+  prob: { A: 0.55, B: 0.40, C: 0.20 },             // base conversion probability by tier
+  typeMult: { acq: 0.8, sku: 1.15, react: 1.0, recover: 0.6, coverage: 0.5 },
+  ramp: 0.6,                                       // year-1 share of run-rate
+  cannib: 0.10,                                    // share of new-SKU units taken from the other in-scope SKU
+  actCost: { acq: 1500, sku: 400, react: 250, recover: 600, coverage: 2500 }, // AUD one-off (acq/coverage per outlet)
+  svcCost: 220,                                    // AUD servicing per outlet-SKU per year
+  minScore: 50,                                    // qualification: attractiveness floor
+  inactiveM: 3, lostM: 6,                          // months without purchase
+  highGP: 1500, materialGP: 600,                   // AUD risk-adjusted GP thresholds (P1 / material)
+  investApproval: 5000,                            // AUD activation spend needing management approval
+  overdueDays: 0, stallDays: 45, lossThreshold: 0.05, estChange: 0.20,
+  krwPerAud: 905,                                  // ILLUSTRATIVE FX, display only
+  owners: { KAM: 'Key Account Manager, Korea (role)', DSM: 'Distributor Sales Manager (distributor role)', CM: 'Country Manager, Korea (role)', CSP: 'Commercial Strategy & Planning, Asia (role)', FIN: 'Commercial Finance BP, Asia (role)' },
+  dueDays: { acq: 90, sku: 60, react: 30, recover: 45, coverage: 120, review: 30 }
+};
+
+const PRODUCTS = [
+  { sku: 'BIN389', name: 'Penfolds Bin 389 Cabernet Shiraz 750ml', cat: 'Luxury red wine', cur: 'AUD', eff: '2026-07-01' },
+  { sku: 'BIN407', name: 'Penfolds Bin 407 Cabernet Sauvignon 750ml', cat: 'Luxury red wine', cur: 'AUD', eff: '2026-07-01' }
+];
+
+const TYPE = {
+  acq: { label: 'Targeted account acquisition', short: 'New account' },
+  sku: { label: 'New SKU listing negotiation', short: 'SKU extension' },
+  react: { label: 'Re-activation of inactive account', short: 'Re-activation' },
+  recover: { label: 'Recovery of confirmed lost listing', short: 'Recovery' },
+  coverage: { label: 'Distributor coverage expansion', short: 'Coverage gap' },
+  review: { label: 'Channel prioritisation review', short: 'Strategy review' }
+};
+
+/* ---------- Korean dictionary (translation by lookup, MVP) ---------- */
+const KO = { '강남': 'Gangnam', '서초': 'Seocho', '용산': 'Yongsan', '마포': 'Mapo', '종로': 'Jongno', '송파': 'Songpa', '해운대': 'Haeundae', '서면': 'Seomyeon', '남구': 'Nam-gu', '송도': 'Songdo', '부평': 'Bupyeong', '수성': 'Suseong', '중구': 'Jung-gu', '판교': 'Pangyo',
+  '백화점': 'Dept Store', '와인셀러': 'Wine Cellar', '보틀샵': 'Bottle Shop', '프리미엄마트': 'Premium Mart', '대형마트': 'Hypermarket', '편의점': 'CVS Premium',
+  '펜폴즈': 'Penfolds', '빈': 'Bin', '카베르네': 'Cabernet', '쉬라즈': 'Shiraz', '소비뇽': 'Sauvignon', '단종': 'Delisted', '반품': 'Return', '행사': 'Promotion', '신규입점': 'New listing', '주식회사': '', '(주)': '' };
+const HANGUL = /[\uac00-\ud7a3]/;
+function translate(str) {
+  str = String(str ?? '').trim();
+  if (!HANGUL.test(str)) return { text: str, translated: false, complete: true };
+  let complete = true;
+  const out = str.split(/\s+/).map(t => {
+    if (t in KO) return KO[t];
+    const t2 = t.replace(/점$/, '');
+    if (t2 in KO) return KO[t2];
+    if (HANGUL.test(t)) { complete = false; return t; }
+    return t;
+  }).filter(Boolean).join(' ');
+  return { text: out, translated: true, complete };
+}
+const STOP = new Set(['co', 'ltd', 'inc', 'the', 'corp', 'store']);
+function normName(s) {
+  const t = translate(s).text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(w => w && !STOP.has(w));
+  return t.sort();
+}
+
+/* ---------- synthetic Korea demo ---------- */
+function makeDemo() {
+  const r = rng(20261220);
+  const CITIES = [
+    { c: 'Seoul', n: 60, d: [['Gangnam', '강남'], ['Seocho', '서초'], ['Yongsan', '용산'], ['Mapo', '마포'], ['Jongno', '종로'], ['Songpa', '송파']] },
+    { c: 'Busan', n: 35, d: [['Haeundae', '해운대'], ['Seomyeon', '서면'], ['Nam-gu', '남구']] },
+    { c: 'Incheon', n: 25, d: [['Songdo', '송도'], ['Bupyeong', '부평']] },
+    { c: 'Daegu', n: 30, d: [['Suseong', '수성'], ['Jung-gu', '중구']] }
+  ];
+  const CLS = [
+    { k: 'Department store food hall', w: 'Dept Store', ko: '백화점', p: .10, s: [78, 96], cu: 'DS', g: 3 },
+    { k: 'Premium wine shop', w: 'Wine Cellar', ko: '와인셀러', p: .30, s: [55, 92] },
+    { k: 'Premium supermarket', w: 'Premium Mart', ko: '프리미엄마트', p: .20, s: [45, 80], cu: 'SM', g: 2 },
+    { k: 'Hypermarket premium section', w: 'Hypermarket', ko: '대형마트', p: .12, s: [42, 72], cu: 'HM', g: 2 },
+    { k: 'Independent bottle shop', w: 'Bottle Shop', ko: '보틀샵', p: .18, s: [25, 65] },
+    { k: 'Convenience (premium format)', w: 'CVS Premium', ko: '편의점', p: .10, s: [10, 40] }
+  ];
+  const universe = [], counter = {};
+  let n = 0;
+  for (const city of CITIES) for (let i = 0; i < city.n; i++) {
+    n++;
+    const [dist, dko] = city.d[i % city.d.length];
+    let x = r(), cls = CLS[0];
+    for (const c of CLS) { if (x < c.p) { cls = c; break; } x -= c.p; }
+    const score = Math.round(cls.s[0] + r() * (cls.s[1] - cls.s[0]));
+    const tier = score >= 75 ? 'A' : score >= 50 ? 'B' : 'C';
+    let status = 'Addressable', reason = '';
+    if (cls.k.startsWith('Convenience')) { status = 'Not addressable'; reason = 'Format not relevant to luxury red'; }
+    else { const y = r(); if (y < .05) { status = 'Not addressable'; reason = 'Competitor exclusive supply'; } else if (y < .09) { status = 'Under review'; reason = 'Refit / ownership change'; } }
+    const coverage = (city.c === 'Daegu' && dist === 'Jung-gu') ? 'Not covered' : 'Covered';
+    const ck = dist + cls.w; counter[ck] = (counter[ck] || 0) + 1;
+    const id = 'KR-OT-' + String(n).padStart(4, '0');
+    const cust = cls.cu ? 'KR-CU-' + cls.cu + (1 + (n % cls.g)) : 'KR-CU-' + String(500 + n);
+    universe.push({ market: MARKET, channel: CHANNEL, customerId: cust, outletId: id,
+      name: `${dist} ${cls.w} ${counter[ck]}`, nameLocal: `${dko} ${cls.ko} ${counter[ck]}`,
+      city: city.c, district: dist, location: `${dist}, ${city.c}`, cls: cls.k, score, tier, status, statusReason: reason, coverage, source: 'Synthetic demo' });
+  }
+
+  const tierMid = { A: 85, B: 62, C: 37 };
+  const base = { BIN389: { A: 150, B: 64, C: 24 }, BIN407: { A: 96, B: 40, C: 15 } };
+  const pCarry = { BIN389: { A: .72, B: .48, C: .22 }, BIN407: { A: .5, B: .26, C: .08 } };
+  const freq = { A: .92, B: .72, C: .5 };
+  const price = { BIN389: 95000, BIN407: 112000 }; // KRW distributor sell-in per unit (ILLUSTRATIVE)
+  const plan = {}, listings = {};
+  const qty = (o, s) => Math.max(1, Math.round(base[s][o.tier] * clamp(o.score / tierMid[o.tier], .7, 1.3) / 12 / freq[o.tier] * (0.6 + 0.8 * r())));
+  for (const o of universe) for (const s of SKUS) {
+    const eligible = o.coverage === 'Covered' && o.status !== 'Not addressable';
+    if (!(eligible && r() < pCarry[s][o.tier])) continue;
+    const p = { start: 0, end: 9 }, x = r();
+    if (x < .10) p.start = 2 + Math.floor(r() * 6);
+    else if (x < .17) p.end = 4 + Math.floor(r() * 2);
+    else if (x < .22) p.end = 1 + Math.floor(r() * 2);
+    else if (x < .26) { p.end = 5; listings[keyOf(o.outletId, s)] = { status: 'Delisted', date: '2026-08', source: 'Distributor delisting notice (synthetic)' }; }
+    plan[keyOf(o.outletId, s)] = p;
+  }
+  // tracked wins: qualified gaps at Apr-2026 that convert later
+  const gaps = [];
+  for (const o of universe) for (const s of SKUS) {
+    const k = keyOf(o.outletId, s);
+    if (plan[k]) continue;
+    const q = qualify(o, s, DEFAULT_ASSUMPTIONS);
+    if (q.qualified && o.score >= 58) gaps.push({ o, s, k });
+  }
+  gaps.sort((a, b) => b.o.score - a.o.score + (r() - .5) * 30);
+  const winStarts = [4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 8, 9, 9, 9];
+  const seedActions = {};
+  winStarts.forEach((st, i) => {
+    const g = gaps[i]; if (!g) return;
+    plan[g.k] = { start: st, end: 9, won: true };
+    const otherActiveApr = plan[keyOf(g.o.outletId, otherSku(g.s))] && plan[keyOf(g.o.outletId, otherSku(g.s))].start <= 2;
+    const type = otherActiveApr ? 'sku' : 'acq';
+    const sm = MONTHS[st];
+    seedActions[oppId(g.o.outletId, g.s)] = st <= 8
+      ? { status: 'Secured', type, identified: '2026-04-30', due: addDays('2026-04-30', DEFAULT_ASSUMPTIONS.dueDays[type]), securedMonth: sm, ownerRole: g.o.tier === 'A' ? 'KAM' : 'DSM', updated: sm + '-05', note: 'Listing confirmed by account (synthetic)', seed: true }
+      : { status: 'In progress', type, identified: '2026-09-30', due: '2026-12-31', ownerRole: g.o.tier === 'A' ? 'KAM' : 'DSM', updated: '2026-11-10', note: 'Listing terms under negotiation (synthetic)', seed: true };
+  });
+  // seeded open actions on current gaps (various states, for the action centre demo)
+  const openStates = [
+    { status: 'In progress', due: '2026-11-30', updated: '2026-10-02', note: 'Awaiting buyer meeting (synthetic)' },
+    { status: 'Approved', due: '2027-01-31', updated: '2026-11-20', note: '' },
+    { status: 'In progress', due: '2026-12-12', updated: '2026-11-28', note: 'Sample bottles delivered (synthetic)' },
+    { status: 'Approved', due: '2027-02-15', updated: '2026-12-01', note: '' },
+    { status: 'In progress', due: '2026-10-31', updated: '2026-09-15', note: 'No response from account (synthetic)' },
+    { status: 'Rejected', due: '2026-12-31', updated: '2026-11-05', note: 'Account outside brand-fit criteria (synthetic)' },
+    { status: 'Approved', due: '2027-01-20', updated: '2026-12-05', note: '' }
+  ];
+  openStates.forEach((st, i) => {
+    const g = gaps[winStarts.length + i * 2]; if (!g) return;
+    const type = plan[keyOf(g.o.outletId, otherSku(g.s))] ? 'sku' : 'acq';
+    seedActions[oppId(g.o.outletId, g.s)] = Object.assign({ type, identified: '2026-09-30', ownerRole: g.o.tier === 'A' ? 'KAM' : 'DSM', seed: true }, st);
+  });
+
+  // generate monthly sales Feb–Nov
+  const sales = [];
+  let conflictDone = false;
+  for (const k of Object.keys(plan)) {
+    const [oid, s] = k.split('|'); const o = universe.find(u => u.outletId === oid); const p = plan[k];
+    for (let i = p.start; i <= p.end; i++) {
+      if (i === p.start || i === p.end || r() < freq[o.tier]) {
+        const q = qty(o, s);
+        sales.push({ m: MONTHS[i], dist: DIST, cust: o.customerId, outlet: oid, code: s === 'BIN389' ? 'PF389-750' : 'PF407-750', sku: s, qty: q, val: q * price[s], cur: 'KRW', src: 'Synthetic history' });
+      }
+    }
+    if (!conflictDone && listings[k]) { conflictDone = true; const q = qty(o, s); sales.push({ m: '2026-10', dist: DIST, cust: o.customerId, outlet: oid, code: s === 'BIN389' ? 'PF389-750' : 'PF407-750', sku: s, qty: q, val: q * price[s], cur: 'KRW', src: 'Synthetic history' }); }
+  }
+  const history = sales.filter(x => x.m !== DEMO_MONTH);
+  const nov = sales.filter(x => x.m === DEMO_MONTH);
+  return { universe, products: PRODUCTS, history, listings, seedActions, demoFile: makeMessyFile(nov, universe, r, price), months: HIST };
+}
+
+function makeMessyFile(rows, universe, r, price) {
+  const H = ['보고월', '유통사', '거래처코드', '매장코드', '매장명', '제품코드', '제품명', '수량', '금액', '통화', '비고'];
+  const ko = { BIN389: '펜폴즈 빈 389 카베르네 쉬라즈 750ml', BIN407: '펜폴즈 빈 407 카베르네 소비뇽 750ml' };
+  const codes = { BIN389: ['PF389-750', 'P389', 'BIN-389-75CL'], BIN407: ['PF407-750', 'P407'] };
+  const mfmt = ['2026-11', '2026.11', 'Nov-26'];
+  const byId = Object.fromEntries(universe.map(u => [u.outletId, u]));
+  const pick = a => a[Math.floor(r() * a.length)];
+  const fmt = v => r() < .5 ? v.toLocaleString('en-US') : String(v);
+  const out = rows.map(x => { const o = byId[x.outlet]; return { '보고월': pick(mfmt), '유통사': '케이원 유통', '거래처코드': x.cust, '매장코드': x.outlet, '매장명': o.nameLocal, '제품코드': pick(codes[x.sku]), '제품명': ko[x.sku], '수량': String(x.qty), '금액': fmt(x.val), '통화': 'KRW', '비고': r() < .06 ? '행사' : '' }; });
+  // name-only rows (outlet code missing)
+  for (let i = 0; i < 6; i++) out[3 + i * 7]['매장코드'] = '';
+  // English variant names
+  const v = out[50]; v['매장코드'] = ''; v['매장명'] = byId[rows[50].outlet].name.toUpperCase().replace(' ', '  ') + ' Co., Ltd.';
+  // ambiguous name
+  const amb = universe.find(u => /Gangnam Wine Cellar 1$/.test(u.name));
+  out.push({ '보고월': '2026-11', '유통사': '케이원 유통', '거래처코드': amb ? amb.customerId : '', '매장코드': '', '매장명': 'Gangnam Wine Cellar', '제품코드': 'PF389-750', '제품명': ko.BIN389, '수량': '6', '금액': String(6 * price.BIN389), '통화': 'KRW', '비고': '' });
+  // unknown outlet
+  for (const s of ['BIN389', 'BIN407']) out.push({ '보고월': '2026-11', '유통사': '케이원 유통', '거래처코드': 'KR-CU-0999', '매장코드': 'KR-OT-0999', '매장명': '판교 와인셀러 1', '제품코드': codes[s][0], '제품명': ko[s], '수량': '12', '금액': String(12 * price[s]), '통화': 'KRW', '비고': '신규입점' });
+  // duplicates
+  for (const i of [5, 17, 29, 41]) out.push({ ...out[i] });
+  // missing quantity
+  out[12]['수량'] = ''; out[33]['수량'] = '';
+  // return
+  out.push({ ...out[20], '수량': '-6', '금액': String(-6 * price.BIN389), '비고': '반품', '제품코드': 'PF389-750', '제품명': ko.BIN389 });
+  // prior period row
+  out.push({ ...out[24], '보고월': '2026-10', '비고': '' });
+  // out-of-scope SKU, unknown code
+  out.push({ ...out[8], '제품코드': 'PF128-750', '제품명': '펜폴즈 빈 128 쉬라즈 750ml', '비고': '' });
+  out.push({ ...out[9], '제품코드': 'PF128-750', '제품명': '펜폴즈 빈 128 쉬라즈 750ml', '비고': '' });
+  out.push({ ...out[14], '제품코드': 'PFX-0407', '제품명': ko.BIN407, '비고': '' });
+  // delisting remark
+  out.push({ ...out[40], '수량': '0', '금액': '0', '비고': '단종' });
+  // shuffle deterministically
+  for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+  const esc = s => /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  return [H.join(','), ...out.map(o => H.map(h => esc(String(o[h] ?? ''))).join(','))].join('\n');
+}
+
+function addDays(ymd, d) { const [y, m, dd] = ymd.split('-').map(Number); const t = new Date(y, m - 1, dd + d); return ymdOf(t); }
+function ymdOf(t) { return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
+function daysBetween(a, b) { const p = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).getTime(); }; return Math.round((p(a) - p(b)) / 864e5); }
+function oppId(outletId, sku) { return 'OPP-KR-' + outletId.slice(-4) + '-' + sku.slice(3); }
+
+/* ---------- qualification ---------- */
+function qualify(o, sku, A) {
+  const checks = [
+    { k: 'Addressable', pass: o.status === 'Addressable', why: o.status === 'Addressable' ? 'In addressable universe' : `${o.status}${o.statusReason ? ': ' + o.statusReason : ''}` },
+    { k: 'Outlet relevance', pass: !/^Convenience/.test(o.cls), why: /^Convenience/.test(o.cls) ? 'Format not relevant to luxury red' : o.cls },
+    { k: 'Category potential', pass: o.score >= A.minScore, why: `Attractiveness ${o.score} vs floor ${A.minScore}` },
+    { k: 'Channel / brand fit', pass: !(sku === 'BIN407' && /^Hypermarket/.test(o.cls)), why: (sku === 'BIN407' && /^Hypermarket/.test(o.cls)) ? 'Bin 407 not placed in hypermarkets (illustrative price-tier rule)' : 'Fits channel strategy' },
+    { k: 'RTM feasibility', pass: o.coverage === 'Covered', why: o.coverage === 'Covered' ? 'Within distributor coverage' : 'Outside current distributor coverage' }
+  ];
+  const fails = checks.filter(c => !c.pass).map(c => c.k);
+  return { checks, qualified: !fails.length, fails, onlyRTM: fails.length === 1 && fails[0] === 'RTM feasibility', onlyChannel: fails.length === 1 && fails[0] === 'Channel / brand fit' };
+}
+
+/* ---------- context: universe + sales index + listings ---------- */
+function buildCtx(universe, salesRows, listings, A) {
+  const idx = {};
+  for (const x of salesRows) {
+    const k = keyOf(x.outlet, x.sku);
+    const e = idx[k] || (idx[k] = {});
+    e[x.m] = (e[x.m] || 0) + Number(x.qty || 0);
+  }
+  const months = [...new Set([...HIST, ...salesRows.map(x => x.m)])].sort();
+  for (const k in idx) idx[k]._ms = Object.keys(idx[k]).filter(m => m[0] !== '_' && idx[k][m] > 0).sort();
+  return { universe, byId: Object.fromEntries(universe.map(u => [u.outletId, u])), idx, listings, months, A, cache: {} };
+}
+function lastBuy(ctx, k, t) { const e = ctx.idx[k]; if (!e) return null; let l = null; for (const m of e._ms) { if (m <= t) l = m; else break; } return l; }
+function delistedAt(ctx, k, t) { const l = ctx.listings[k]; return l && l.status === 'Delisted' && l.date <= t ? l : null; }
+function isActive(ctx, k, t) { if (delistedAt(ctx, k, t)) return false; const l = lastBuy(ctx, k, t); return !!l && mdiff(t, l) < ctx.A.inactiveM; }
+
+function classify(ctx, P) {
+  const ck = 'cls' + P; if (ctx.cache[ck]) return ctx.cache[ck];
+  const A = ctx.A, first = ctx.months[0], prevP = addM(P, -1), res = {};
+  for (const o of ctx.universe) for (const s of SKUS) {
+    const k = keyOf(o.outletId, s), last = lastBuy(ctx, k, P), dl = delistedAt(ctx, k, P);
+    const q = qualify(o, s, A);
+    let cls, reason = '';
+    const prevActive = P <= first ? isActive(ctx, k, P) : isActive(ctx, k, prevP);
+    if (dl) {
+      const e = ctx.idx[k], after = e ? e._ms.filter(m => m > dl.date && m <= P) : [];
+      if (after.length) { cls = 'Unverified'; reason = `Sales in ${after.join(', ')} after confirmed delisting (${dl.date})`; }
+      else { cls = 'Lost'; reason = `Confirmed delisting ${dl.date} (${dl.source})`; }
+    } else if (!last) { cls = q.qualified ? 'Qualified gap' : 'Non-qualified gap'; reason = q.qualified ? 'Passes all qualification criteria' : 'Fails: ' + q.fails.join(', '); }
+    else {
+      const g = mdiff(P, last);
+      if (g >= A.lostM) { cls = 'Lost'; reason = `${g} months without purchase (≥${A.lostM})`; }
+      else if (g >= A.inactiveM) { cls = 'Inactive'; reason = `${g} months without purchase (${A.inactiveM}–${A.lostM - 1}); not treated as delisted`; }
+      else if (prevActive) { cls = 'Maintained'; reason = g ? `Last purchase ${last}; within ${A.inactiveM}-month activity window` : 'Purchased this period'; }
+      else { cls = 'New'; reason = lastBuy(ctx, k, addM(P, -1)) ? 'Re-activated: purchase after inactive spell' : 'First purchase'; }
+    }
+    res[k] = { k, o, sku: s, cls, reason, last, q, active: cls === 'New' || cls === 'Maintained', prevActive, reactivated: cls === 'New' && !!lastBuy(ctx, k, prevP) };
+  }
+  return (ctx.cache[ck] = res);
+}
+
+function movement(ctx, P, pred) {
+  pred = pred || (() => true);
+  const cur = classify(ctx, P), prevP = addM(P, -1), hasPrev = ctx.months.includes(prevP), prev = hasPrev ? classify(ctx, prevP) : null;
+  const m = { period: P, opening: 0, newD: 0, reactivated: 0, toInactive: 0, lostFromActive: 0, lostConfirmed: 0, closing: 0, inactive: 0, lostTotal: 0, gaps: 0, unverified: 0, maintained: 0, bySku: {} };
+  for (const s of SKUS) m.bySku[s] = { opening: 0, newD: 0, lost: 0, closing: 0, gaps: 0, inactive: 0 };
+  for (const k in cur) {
+    const c = cur[k], p = prev ? prev[k] : null, b = m.bySku[c.sku];
+    if (!pred(c)) continue;
+    if (c.prevActive) { m.opening++; b.opening++; }
+    if (c.active) { m.closing++; b.closing++; }
+    if (c.cls === 'New') { m.newD++; b.newD++; if (c.reactivated) m.reactivated++; }
+    if (c.cls === 'Maintained') m.maintained++;
+    if (c.cls === 'Inactive') { m.inactive++; b.inactive++; }
+    if (c.cls === 'Lost') m.lostTotal++;
+    if (c.cls === 'Unverified') m.unverified++;
+    if (c.cls === 'Qualified gap') { m.gaps++; b.gaps++; }
+    if (c.prevActive && !c.active) { if (c.cls === 'Lost' || c.cls === 'Unverified') m.lostFromActive++; else m.toInactive++; }
+    if (c.cls === 'Lost' && (!p || p.cls !== 'Lost') && hasPrev) { m.lostConfirmed++; b.lost++; }
+  }
+  m.net = m.closing - m.opening;
+  m.check = m.opening + m.newD - m.toInactive - m.lostFromActive === m.closing;
+  return m;
+}
+
+/* ---------- valuation ---------- */
+function benchmarks(ctx, P) {
+  const ck = 'bm' + P; if (ctx.cache[ck]) return ctx.cache[ck];
+  const cls = classify(ctx, P), out = {};
+  for (const t of ['A', 'B', 'C']) for (const s of SKUS) {
+    const vals = [];
+    for (const k in cls) {
+      const c = cls[k]; if (c.sku !== s || c.o.tier !== t || c.cls !== 'Maintained') continue;
+      const e = ctx.idx[k]; let u = 0, n = 0;
+      for (let i = 0; i < 6; i++) { const mm = addM(P, -i); if (e[mm] > 0) { u += e[mm]; n++; } }
+      if (n >= 3) vals.push(u * 2);
+    }
+    out[t + s] = { tier: t, sku: s, n: vals.length, median: vals.length ? Math.round(median(vals)) : null };
+  }
+  return (ctx.cache[ck] = out);
+}
+
+function value(ctx, P, o, s, type, A, bm, actAlloc) {
+  const b = bm[o.tier + s];
+  const useBench = A.unitsMethod === 'benchmark' && b && b.n >= A.minBench;
+  const baseUnits = useBench ? b.median : A.units[o.tier][s];
+  const tierScores = ctx.universe.filter(u => u.tier === o.tier).map(u => u.score);
+  const tierAvg = tierScores.reduce((a, x) => a + x, 0) / tierScores.length;
+  const scale = r2(clamp(o.score / tierAvg, A.scaleMin, A.scaleMax));
+  const units = Math.round(baseUnits * scale * (A.unitsAdj || 1));
+  const nsrU = Number(A.nsr[s]), gpM = Number(A.gp[s]);
+  const missingFin = !(nsrU > 0) || !(gpM > 0);
+  const potNSR = missingFin ? 0 : units * nsrU, potGP = potNSR * gpM;
+  const prob = r2(Math.min(0.9, A.prob[o.tier] * (A.typeMult[type] ?? 1) * (A.probAdj || 1)));
+  const riskGP = potGP * prob;
+  const os = otherSku(s);
+  const cannibGP = type === 'sku' ? units * A.cannib * Number(A.nsr[os]) * Number(A.gp[os]) * prob : 0;
+  const activation = actAlloc;
+  const service = A.svcCost * prob;
+  const y1GP = riskGP * A.ramp;
+  const netY1 = y1GP - cannibGP * A.ramp - activation - service;
+  const netRun = riskGP - cannibGP - service;
+  let conf = 3; const confWhy = [];
+  if (!useBench) { conf--; confWhy.push(A.unitsMethod === 'benchmark' ? `Benchmark n=${b ? b.n : 0} < ${A.minBench}; tier assumption used` : 'Tier assumption used (not observed)'); }
+  else confWhy.push(`Benchmark from ${b.n} comparable outlets`);
+  if (type === 'coverage' || type === 'recover') { conf--; confWhy.push(type === 'coverage' ? 'Depends on RTM coverage change' : 'Prior loss lowers certainty'); }
+  if (o.score < A.minScore + 10) { conf--; confWhy.push('Attractiveness near qualification floor'); }
+  if (missingFin) { conf = 0; confWhy.push('NSR or GP assumption missing'); }
+  const confidence = conf >= 3 ? 'High' : conf === 2 ? 'Medium' : 'Low';
+  return { baseUnits, unitSource: useBench ? `Comparable-outlet median (Tier ${o.tier}, n=${b.n})` : `Tier ${o.tier} assumption`, bench: b, scale, units, nsrU, gpM, potNSR, potGP, prob, riskGP, cannibGP, activation, service, y1GP, netY1, netRun, confidence, confScore: [0.3, 0.45, 0.65, 0.8][clamp(conf, 0, 3)], confWhy, missingFin };
+}
+
+function opportunities(ctx, P, actions) {
+  const ck = 'op' + P; if (ctx.cache[ck]) return ctx.cache[ck];
+  const A = ctx.A, cls = classify(ctx, P), bm = benchmarks(ctx, P), list = [];
+  for (const k in cls) {
+    const c = cls[k], o = c.o, s = c.sku, id = oppId(o.outletId, s), act = actions[id];
+    let type = null;
+    const relevantOK = c.q.checks.filter(x => ['Addressable', 'Outlet relevance', 'Category potential'].includes(x.k)).every(x => x.pass);
+    if (act && act.type && (c.active || c.cls === 'Unverified' || act.status === 'Secured')) type = act.type;
+    else if (c.cls === 'Qualified gap') type = cls[keyOf(o.outletId, otherSku(s))].active ? 'sku' : 'acq';
+    else if (c.cls === 'Non-qualified gap' && c.q.onlyRTM) type = 'coverage';
+    else if (c.cls === 'Non-qualified gap' && c.q.onlyChannel) type = 'review';
+    else if (c.cls === 'Inactive' && relevantOK) type = 'react';
+    else if (c.cls === 'Lost' && relevantOK) type = 'recover';
+    if (!type) continue;
+    list.push({ id, k, o, sku: s, type, cls: c.cls, clsReason: c.reason, q: c.q, last: c.last });
+  }
+  // allocate per-outlet activation for acq / coverage
+  const cnt = {};
+  for (const x of list) if (x.type === 'acq' || x.type === 'coverage') cnt[x.o.outletId + x.type] = (cnt[x.o.outletId + x.type] || 0) + 1;
+  for (const x of list) {
+    const alloc = x.type === 'review' ? 0 : (x.type === 'acq' || x.type === 'coverage') ? A.actCost[x.type] / cnt[x.o.outletId + x.type] : A.actCost[x.type];
+    x.v = value(ctx, P, x.o, x.sku, x.type === 'review' ? 'acq' : x.type, A, bm, alloc);
+    x.allocNote = (x.type === 'acq' || x.type === 'coverage') && cnt[x.o.outletId + x.type] > 1 ? `Outlet activation A$${A.actCost[x.type]} split across ${cnt[x.o.outletId + x.type]} SKU rows (no double count)` : '';
+    if (x.type === 'review') { x.v.unvalued = true; }
+    x.priority = x.type === 'review' ? 'Review' : x.v.riskGP >= A.highGP ? 'P1' : x.v.riskGP >= A.materialGP ? 'P2' : 'P3';
+    x.material = x.type !== 'review' && x.v.riskGP >= A.materialGP;
+    x.rec = recommend(x, A, list);
+  }
+  list.sort((a, b) => (a.type === 'review') - (b.type === 'review') || b.v.riskGP - a.v.riskGP);
+  list.forEach((x, i) => x.rank = i + 1);
+  return (ctx.cache[ck] = list);
+}
+
+function recommend(x, A, list) {
+  const o = x.o, chain = /^KR-CU-(DS|SM|HM)/.test(o.customerId);
+  let action = TYPE[x.type].label, role, why;
+  if (x.type === 'review') { role = 'CSP'; why = 'Gap fails only the channel / brand-fit rule. Decide whether the channel strategy should change before any selling effort.'; }
+  else if (x.type === 'coverage') { role = 'CM'; why = 'Attractive outlet outside distributor coverage. Requires a coverage-expansion decision with the distributor before account selling.'; }
+  else if (o.tier === 'A' && /^KR-CU-DS/.test(o.customerId)) { action = 'Joint business planning (group account)'; role = 'KAM'; why = 'Tier A department-store group outlet. Negotiate listing through the group JBP rather than outlet by outlet.'; }
+  else {
+    role = o.tier === 'A' ? 'KAM' : 'DSM';
+    why = { acq: 'Qualified outlet with no in-scope range. Comparable outlets sell at the benchmark rate.', sku: 'Account already active on the sister SKU. Lowest-friction listing extension.', react: 'No purchase for 3+ months but not delisted. Re-engage before it is lost.', recover: 'Listing lost. Recover only if account still qualifies; check reason for loss first.' }[x.type];
+  }
+  if (chain && o.tier !== 'A' && x.type !== 'coverage' && x.type !== 'review') why += ' Chain account: confirm whether KAM or distributor owns the relationship.';
+  const decision = x.type === 'review' ? 'Channel strategy decision' : x.v.activation >= A.investApproval ? 'Approve investment' : x.priority === 'P1' ? 'Approve recommendation' : '—';
+  return { action, role, why, dueDays: A.dueDays[x.type], decision, ownerUnclear: chain && o.tier !== 'A' && x.type !== 'coverage' && x.type !== 'review' };
+}
+
+/* ---------- stages & realisation ---------- */
+const STAGES = ['Identified', 'Qualified', 'Assigned', 'Secured', 'Active', 'Value realised'];
+function stageOf(ctx, x, act, P) {
+  if (act && act.status === 'Rejected') return { stage: 'Rejected' };
+  if (act && act.status === 'Secured' && act.securedMonth && act.securedMonth <= P) {
+    const e = ctx.idx[x.k] || {}; let k = 0, units = 0;
+    for (let m = act.securedMonth; m <= P; m = addM(m, 1)) { if (e[m]) { units += e[m]; if (e[m] > 0) k++; } }
+    const nsr = units * x.v.nsrU, gp = nsr * x.v.gpM, monthsEl = mdiff(P, act.securedMonth) + 1;
+    const expToDate = x.v.potGP / 12 * monthsEl;
+    return { stage: k >= 3 ? 'Value realised' : k >= 1 ? 'Active' : 'Secured', units, actualNSR: nsr, validatedGP: gp, monthsEl, salesMonths: k, expToDate, realisation: expToDate ? gp / expToDate : null };
+  }
+  if (act && (act.status === 'Approved' || act.status === 'In progress')) return { stage: 'Assigned' };
+  if (act && act.status === 'Secured') return { stage: 'Secured' };
+  return { stage: (x.type === 'coverage' || x.type === 'review') ? 'Identified' : 'Qualified' };
+}
+
+/* ---------- ingestion ---------- */
+const HEADER_DICT = { '보고월': 'month', '월': 'month', '기간': 'month', 'reporting month': 'month', 'month': 'month', 'period': 'month', '유통사': 'distributor', 'distributor': 'distributor', '거래처코드': 'customer', 'customer id': 'customer', 'customer': 'customer', '매장코드': 'outlet', 'outlet id': 'outlet', 'outlet': 'outlet', '매장명': 'outletName', 'outlet name': 'outletName', '제품코드': 'code', 'product code': 'code', '제품명': 'desc', 'sku': 'desc', 'product': 'desc', 'product name': 'desc', '수량': 'qty', 'quantity sold': 'qty', 'quantity': 'qty', 'qty': 'qty', '금액': 'value', 'sales value': 'value', 'value': 'value', '통화': 'currency', 'currency': 'currency', '비고': 'remark', 'remarks': 'remark', 'remark': 'remark' };
+const FIELD_LABEL = { month: 'Reporting month', distributor: 'Distributor', customer: 'Customer ID', outlet: 'Outlet ID', outletName: 'Outlet name', code: 'Product code', desc: 'SKU description', qty: 'Quantity sold', value: 'Sales value', currency: 'Currency', remark: 'Remarks' };
+const CODE_MAP = { 'PF389-750': 'BIN389', 'P389': 'BIN389', 'BIN-389-75CL': 'BIN389', 'BIN389': 'BIN389', 'PF407-750': 'BIN407', 'P407': 'BIN407', 'BIN407': 'BIN407' };
+const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+function parseMonth(v) {
+  v = String(v ?? '').trim(); let m;
+  if ((m = v.match(/^(\d{4})[-./](\d{1,2})/))) return m[1] + '-' + m[2].padStart(2, '0');
+  if ((m = v.match(/^(\d{4})(\d{2})$/))) return m[1] + '-' + m[2];
+  if ((m = v.match(/^([A-Za-z]{3})[a-z]*[-\s']?(\d{2,4})$/)) && MON[m[1].toLowerCase()]) return (m[2].length === 2 ? '20' + m[2] : m[2]) + '-' + String(MON[m[1].toLowerCase()]).padStart(2, '0');
+  if ((m = v.match(/^(\d{1,2})\/(\d{4})$/))) return m[2] + '-' + m[1].padStart(2, '0');
+  return null;
+}
+function parseNum(v) { const s = String(v ?? '').replace(/[,\s₩]/g, ''); if (s === '') return null; const n = Number(s); return isFinite(n) ? n : NaN; }
+
+function ingest(table, universe, listings) {
+  const headers = table.length ? Object.keys(table[0]) : [];
+  const map = headers.map(h => { const f = HEADER_DICT[h.trim().toLowerCase()] || HEADER_DICT[h.trim()]; return { raw: h, field: f || null, label: f ? FIELD_LABEL[f] : 'Not recognised', translated: HANGUL.test(h) }; });
+  const has = f => map.some(x => x.field === f);
+  const missing = [];
+  if (!has('month')) missing.push('Reporting month'); if (!has('qty')) missing.push('Quantity sold');
+  if (!has('code') && !has('desc')) missing.push('Product code or description');
+  if (!has('outlet') && !has('outletName')) missing.push('Outlet ID or name');
+  const byId = Object.fromEntries(universe.map(u => [u.outletId, u]));
+  const nameIdx = universe.map(u => ({ u, t: normName(u.name) }));
+  const get = (row, f) => { const h = map.find(x => x.field === f); return h ? row[h.raw] : ''; };
+  const rows = table.map((raw, i) => {
+    const r = { n: i + 2, raw, month: parseMonth(get(raw, 'month')), monthRaw: String(get(raw, 'month') ?? ''), dist: String(get(raw, 'distributor') || ''), cust: String(get(raw, 'customer') || ''), outletRaw: String(get(raw, 'outlet') || '').trim(), nameRaw: String(get(raw, 'outletName') || ''), code: String(get(raw, 'code') || '').trim().toUpperCase(), descRaw: String(get(raw, 'desc') || ''), qty: parseNum(get(raw, 'qty')), val: parseNum(get(raw, 'value')), cur: String(get(raw, 'currency') || 'KRW'), remarkRaw: String(get(raw, 'remark') || ''), issues: [] };
+    r.distT = translate(r.dist); r.desc = translate(r.descRaw); r.name = translate(r.nameRaw); r.remark = translate(r.remarkRaw);
+    // product mapping
+    if (CODE_MAP[r.code]) { r.sku = CODE_MAP[r.code]; r.skuHow = 'Code dictionary'; }
+    else {
+      const d = r.desc.text.toLowerCase();
+      const m = d.match(/bin\s*(\d{2,4})/);
+      if (m && (m[1] === '389' || m[1] === '407')) { r.skuSuggest = 'BIN' + m[1]; r.issues.push('unmappedCode'); }
+      else if (m) { r.outOfScope = 'Bin ' + m[1]; r.issues.push('outOfScope'); }
+      else r.issues.push('unmapped');
+    }
+    // outlet mapping
+    if (r.outletRaw) {
+      if (byId[r.outletRaw]) { r.outlet = r.outletRaw; r.outletHow = 'Outlet ID'; }
+      else r.issues.push('unknownOutlet');
+    } else if (r.nameRaw) {
+      const t = normName(r.nameRaw), ts = t.join(' ');
+      const exact = nameIdx.filter(x => x.t.join(' ') === ts);
+      if (exact.length === 1) { r.outlet = exact[0].u.outletId; r.outletHow = r.name.translated ? 'Translated name, exact match' : 'Standardised name, exact match'; r.issues.push('nameMatch'); }
+      else {
+        const sc = nameIdx.map(x => { const a = new Set(t), b = new Set(x.t); let inter = 0; a.forEach(w => b.has(w) && inter++); return { u: x.u, s: inter / (a.size + b.size - inter) }; }).filter(x => x.s >= 0.6).sort((a, b) => b.s - a.s);
+        if (sc.length && (sc.length === 1 || sc[0].s > sc[1].s + 0.1)) { r.outletSuggest = sc[0].u.outletId; r.issues.push('fuzzyMatch'); r.fuzzyScore = sc[0].s; }
+        else if (sc.length) { r.candidates = sc.filter(x => x.s >= sc[0].s - 0.001).slice(0, 4).map(x => x.u.outletId); r.issues.push('ambiguous'); }
+        else r.issues.push('unknownOutlet');
+      }
+    } else r.issues.push('noOutlet');
+    if (r.qty === null || Number.isNaN(r.qty)) r.issues.push('missingQty');
+    else if (r.qty < 0) r.issues.push('return');
+    if (!r.month) r.issues.push('badMonth');
+    if (/Delisted/.test(r.remark.text)) r.issues.push('delistRemark');
+    return r;
+  });
+  // dominant period
+  const cnt = {}; rows.forEach(r => r.month && (cnt[r.month] = (cnt[r.month] || 0) + 1));
+  const period = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || null;
+  rows.forEach(r => { if (r.month && r.month !== period) r.issues.push('otherPeriod'); });
+  // duplicates (identical source records)
+  const seen = {};
+  rows.forEach(r => { const k = JSON.stringify(r.raw); if (seen[k]) { r.issues.push('duplicate'); r.dupOf = seen[k]; } else seen[k] = r.n; });
+  // conflicts: sales for confirmed-delisted listing
+  rows.forEach(r => { const o = r.outlet || r.outletSuggest, s = r.sku || r.skuSuggest; if (o && s && listings[keyOf(o, s)] && listings[keyOf(o, s)].status === 'Delisted' && r.qty > 0) r.issues.push('listingConflict'); });
+  // exceptions
+  const ex = [];
+  const E = (r, type, sev, issue, impact, need, opts, rec) => ex.push({ id: 'X' + r.n + '-' + type, row: r.n, type, sev, issue, impact, need, opts, rec, choice: null, raw: r.raw });
+  for (const r of rows) for (const t of r.issues) {
+    const sk = skuLabel(r.sku || r.skuSuggest || '');
+    if (t === 'duplicate') E(r, t, 'Medium', `Identical to source row ${r.dupOf}`, `Would double count ${r.qty ?? '?'} units`, 'Confirm duplicate', [['exclude', 'Exclude duplicate'], ['keep', 'Keep both rows']], 'exclude');
+    if (t === 'unmappedCode') E(r, t, 'High', `Product code "${r.code}" not in code dictionary; description reads "${r.desc.text}"`, 'Units cannot be attributed to an internal SKU', 'Confirm SKU mapping', [['map:' + r.skuSuggest, 'Map to ' + skuLabel(r.skuSuggest) + ' (this file only)'], ['exclude', 'Exclude row']], 'map:' + r.skuSuggest);
+    if (t === 'outOfScope') E(r, t, 'Low', `"${r.desc.text}" (${r.code}) is not in the product master (${r.outOfScope})`, 'Outside MVP scope; no NSR/GP master data', 'Confirm exclusion or extend product master', [['exclude', 'Exclude; flag for product master'], ['map:BIN389', 'Amend: map to Bin 389'], ['map:BIN407', 'Amend: map to Bin 407']], 'exclude');
+    if (t === 'unmapped') E(r, t, 'High', `Product "${r.code || r.descRaw}" cannot be mapped`, 'Units cannot be valued', 'Provide SKU mapping', [['exclude', 'Exclude row'], ['map:BIN389', 'Map to Bin 389'], ['map:BIN407', 'Map to Bin 407']], 'exclude');
+    if (t === 'unknownOutlet') E(r, t, 'High', `Outlet "${r.outletRaw || r.nameRaw}" (${r.name.text}) not in distribution universe`, `${r.qty ?? '?'} units of ${sk} cannot be linked to an addressable outlet`, 'Confirm outlet and add to universe', [['exclude', 'Hold row; review outlet for universe'], ['add', 'Add outlet to universe as "Under review" and include']], 'exclude');
+    if (t === 'fuzzyMatch') { const u = byId[r.outletSuggest]; E(r, t, 'Medium', `Name "${r.nameRaw}" closest to ${u.name} (${u.outletId}), similarity ${Math.round(r.fuzzyScore * 100)}%`, 'Outlet attribution uncertain', 'Confirm match', [['accept', 'Accept match to ' + u.outletId], ['exclude', 'Reject; hold row']], 'accept'); }
+    if (t === 'ambiguous') E(r, t, 'Medium', `Name "${r.nameRaw}" matches ${r.candidates.length} outlets equally`, 'Possible duplicate outlet records / wrong attribution', 'Select the correct outlet', [['exclude', 'Hold row'], ...r.candidates.map(c => ['outlet:' + c, 'Amend: assign to ' + c + ' ' + byId[c].name])], 'exclude');
+    if (t === 'missingQty') E(r, t, 'High', 'Quantity missing', 'Distribution status for this row cannot be verified', 'Request corrected file', [['exclude', 'Exclude; do not infer quantity']], 'exclude');
+    if (t === 'return') E(r, t, 'Low', `Negative quantity ${r.qty} (${r.remark.text || 'no remark'})`, 'Reduces net units; not a distribution gain', 'Confirm treatment', [['accept', 'Accept as return (net units)'], ['exclude', 'Exclude row']], 'accept');
+    if (t === 'otherPeriod') E(r, t, 'Medium', `Row dated ${r.month}, file period is ${period}`, 'Would restate a validated prior period', 'Approve restatement separately', [['exclude', 'Exclude; do not overwrite validated history']], 'exclude');
+    if (t === 'delistRemark') E(r, t, 'High', `Distributor remark "${r.remarkRaw}" = ${r.remark.text} for ${r.outlet || r.outletSuggest} ${sk}`, 'Confirmed loss would remove an active listing', 'Approve confirmed delisting', [['delist', 'Record confirmed delisting'], ['ignore', 'Ignore remark (keep listing status)']], 'delist');
+    if (t === 'listingConflict') E(r, t, 'High', `Sale reported for ${r.outlet || r.outletSuggest} ${sk}, which is recorded as delisted`, 'Sales data conflicts with listing status', 'Confirm listing status with distributor', [['accept', 'Include sale; listing stays Unverified until confirmed'], ['exclude', 'Hold row']], 'accept');
+    if (t === 'badMonth' || t === 'noOutlet') E(r, t, 'High', t === 'badMonth' ? `Month "${r.monthRaw}" unreadable` : 'No outlet ID or name', 'Row cannot be placed', 'Correct source file', [['exclude', 'Exclude row']], 'exclude');
+  }
+  return { headers: map, missing, rows, period, exceptions: ex, stats: { rows: rows.length, clean: rows.filter(r => !r.issues.length || r.issues.every(i => i === 'nameMatch')).length } };
+}
+
+/* Apply decisions: returns validated sales rows, listing updates, added outlets, held rows */
+function finalise(res, universe) {
+  const dec = {}; res.exceptions.forEach(e => (dec[e.row] = dec[e.row] || []).push(e));
+  const out = [], held = [], listingUpd = {}, added = [];
+  const byId = Object.fromEntries(universe.map(u => [u.outletId, u]));
+  for (const r of res.rows) {
+    let sku = r.sku, outlet = r.outlet, include = true, why = [];
+    for (const e of dec[r.n] || []) {
+      const c = e.choice;
+      if (!c) { include = false; why.push(e.type + ': unresolved'); continue; }
+      if (c === 'exclude') { include = false; why.push(e.type + ': excluded'); }
+      if (c.startsWith('map:')) sku = c.slice(4);
+      if (c.startsWith('outlet:')) outlet = c.slice(7);
+      if (c === 'accept' && e.type === 'fuzzyMatch') outlet = r.outletSuggest;
+      if (c === 'add') {
+        if (!byId[r.outletRaw] && !added.some(a => a.outletId === r.outletRaw)) added.push({ market: MARKET, channel: CHANNEL, customerId: r.cust || 'Unknown', outletId: r.outletRaw, name: r.name.text, nameLocal: r.nameRaw, city: 'Unknown', district: r.name.text.split(' ')[0] || 'Unknown', location: 'To be confirmed', cls: 'Premium wine shop', score: 50, tier: 'B', status: 'Under review', statusReason: 'Added from distributor file; attributes are placeholders', coverage: 'Covered', source: 'Distributor file ' + res.period });
+        outlet = r.outletRaw;
+      }
+      if (c === 'delist') { listingUpd[keyOf(r.outlet || r.outletSuggest, sku || r.skuSuggest)] = { status: 'Delisted', date: r.month, source: 'Distributor remark (approved)' }; include = false; }
+      if (c === 'ignore') include = include && r.qty > 0;
+    }
+    if (include && (!sku || !outlet || !(r.qty !== null && !Number.isNaN(r.qty)))) { include = false; why.push('incomplete'); }
+    if (include) out.push({ m: r.month, dist: r.distT.text || r.dist, cust: r.cust, outlet, code: r.code, sku, qty: r.qty, val: r.val, cur: r.cur, src: 'Upload ' + res.period, row: r.n });
+    else held.push({ row: r.n, why: why.join('; ') || 'excluded' });
+  }
+  return { rows: out, held, listingUpd, added };
+}
+
+G.DIQ = { SKUS, MONTHS, HIST, DEMO_MONTH, MARKET, CHANNEL, DEFAULT_ASSUMPTIONS, PRODUCTS, TYPE, STAGES, KO, translate, normName, makeDemo, qualify, buildCtx, classify, movement, benchmarks, opportunities, stageOf, ingest, finalise, parseMonth, addM, mdiff, addDays, ymdOf, daysBetween, oppId, keyOf, skuLabel, otherSku, isActive, lastBuy };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Distribution IQ app: state, storage, rendering, events. Uses window.DIQ (engine.js). */
+{
+'use strict';
+const D = window.DIQ;
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const deep = o => JSON.parse(JSON.stringify(o));
+const A0 = D.DEFAULT_ASSUMPTIONS;
+const demo = D.makeDemo();
+const today = D.ymdOf(new Date());
+const stamp = () => { const t = new Date(); return D.ymdOf(t) + ' ' + String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0'); };
+const fmt = n => n == null || isNaN(n) ? '—' : Math.round(n).toLocaleString('en-AU');
+const aud = n => n == null || isNaN(n) ? '—' : (n < 0 ? '−A$' : 'A$') + fmt(Math.abs(n));
+const audk = n => { if (n == null || isNaN(n)) return '—'; const a = Math.abs(n), s = n < 0 ? '−' : ''; return s + 'A$' + (a >= 1e6 ? (a / 1e6).toFixed(2) + 'm' : a >= 1e4 ? Math.round(a / 1e3) + 'k' : a >= 1e3 ? (a / 1e3).toFixed(1) + 'k' : Math.round(a)); };
+const pct = (n, d = 0) => n == null || isNaN(n) || !isFinite(n) ? '—' : (n * 100).toFixed(d) + '%';
+const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const ml = m => m ? MN[+m.slice(5) - 1] + ' ' + m.slice(0, 4) : '—';
+const sl = D.skuLabel;
+const QTYPES = ['acq', 'sku', 'react', 'recover'];
+const sum = (a, f) => a.reduce((s, x) => s + (f(x) || 0), 0);
+
+/* ---------------- state ---------------- */
+let U = { assumptions: null, universe: null, outletEdits: {}, added: [], listingUpd: {}, actions: {}, decisions: {}, audit: [], periods: {} };
+const F = { tab: 'overview', market: D.MARKET, channel: D.CHANNEL, sku: 'All', city: 'All', tier: 'All', period: null, sort: 'riskGP', rType: 'All', rPrio: 'All', rStage: 'All', rQ: '', aF: 'open', uQ: '', uS: 'All' };
+let M = {};
+let ING = null;
+
+function mergeA(base, over) { const out = deep(base); if (!over) return out; for (const k in over) { if (over[k] && typeof over[k] === 'object' && !Array.isArray(over[k]) && out[k] && typeof out[k] === 'object') out[k] = mergeA(out[k], over[k]); else out[k] = over[k]; } return out; }
+const tierOf = s => s >= 75 ? 'A' : s >= 50 ? 'B' : 'C';
+function universe() { const base = U.universe || demo.universe; return base.map(o => U.outletEdits[o.outletId] ? Object.assign({}, o, U.outletEdits[o.outletId]) : o).concat(U.added); }
+function salesRows() { let rows = demo.history.slice(); for (const P in U.periods) rows = rows.filter(r => r.m !== P).concat(U.periods[P].rows); return rows; }
+function listings() { return Object.assign({}, demo.listings, U.listingUpd); }
+function actions() { const out = {}; for (const id in demo.seedActions) out[id] = Object.assign({}, demo.seedActions[id]); for (const id in U.actions) out[id] = Object.assign(out[id] || {}, U.actions[id]); return out; }
+function rebuild() {
+  M.A = mergeA(A0, U.assumptions);
+  M.u = universe();
+  M.ctx = D.buildCtx(M.u, salesRows(), listings(), M.A);
+  M.acts = actions();
+  M.months = M.ctx.months;
+  M.cache = {};
+  if (!F.period || !M.months.includes(F.period)) F.period = M.months[M.months.length - 1];
+}
+function model(P) {
+  if (M.cache[P]) return M.cache[P];
+  const ops = D.opportunities(M.ctx, P, M.acts);
+  for (const x of ops) {
+    x.act = M.acts[x.id] || null;
+    x.st = D.stageOf(M.ctx, x, x.act, P);
+    x.status = x.act && x.act.status ? x.act.status : (x.material || x.type === 'review' ? 'Proposed' : 'Not actioned');
+    x.ownerRole = x.act && x.act.ownerRole ? x.act.ownerRole : null;
+    x.due = x.act && x.act.due ? x.act.due : D.addDays(today, x.rec.dueDays || 60);
+    x.overdue = ['Approved', 'In progress'].includes(x.status) && x.due < today;
+    x.stalled = x.status === 'In progress' && x.act && x.act.updated && D.daysBetween(today, x.act.updated) > M.A.stallDays;
+    x.open = !['Active', 'Value realised', 'Rejected'].includes(x.st.stage);
+  }
+  return (M.cache[P] = { ops, mv: D.movement(M.ctx, P), cls: D.classify(M.ctx, P), bm: D.benchmarks(M.ctx, P) });
+}
+const fx = x => (F.sku === 'All' || x.sku === F.sku) && (F.city === 'All' || x.o.city === F.city) && (F.tier === 'All' || x.o.tier === F.tier) && x.o.market === F.market && x.o.channel === F.channel;
+const isQualOpen = x => QTYPES.includes(x.type) && ['Qualified', 'Assigned', 'Secured'].includes(x.st.stage);
+const roleName = r => r ? (M.A.owners[r] || r) : 'Unassigned';
+
+/* ---------------- storage ---------------- */
+const S = { mode: 'loading', db: null, ready: false };
+const LSK = 'diq.v1.';
+function lsGet(k) { try { const v = localStorage.getItem(LSK + k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(LSK + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+function lsDel(k) { try { localStorage.removeItem(LSK + k); } catch (e) { /* ignore */ } }
+function lsKeys(prefix) { try { return Object.keys(localStorage).filter(k => k.startsWith(LSK + prefix)).map(k => k.slice(LSK.length)); } catch (e) { return []; } }
+function applyLoaded(get) {
+  const a = get('diq/assumptions'); if (a) U.assumptions = a.a || null;
+  const u = get('diq/universe'); if (u) { U.universe = u.override || null; U.outletEdits = u.edits || {}; U.added = u.added || []; }
+  const l = get('diq/listings'); if (l) U.listingUpd = l.upd || {};
+  const d = get('diq/decisions'); if (d) U.decisions = d.d || {};
+  const au = get('diq/audit'); if (au) U.audit = au.log || [];
+}
+async function initStore() {
+  let db = null;
+  try {
+    if (window.claude && typeof window.claude.use === 'function') {
+      db = await Promise.race([window.claude.use('db'), new Promise(r => setTimeout(() => r(null), 10000))]);
+    }
+  } catch (e) { db = null; }
+  if (db) {
+    try {
+      const docs = {};
+      await Promise.all(['diq/assumptions', 'diq/universe', 'diq/listings', 'diq/decisions', 'diq/audit'].map(async p => { const s = await db.doc(p).get(); if (s.exists) docs[p] = deep(s.data()); }));
+      const ps = await db.collection('diq_periods').get(); ps.docs.forEach(s => { const x = deep(s.data()); if (x && x.period) U.periods[x.period] = x; });
+      const as = await db.collection('diq_actions').get(); as.docs.forEach(s => { const x = deep(s.data()); if (x && x.id) U.actions[x.id] = x; });
+      applyLoaded(p => docs[p]);
+      S.db = db; S.mode = 'db';
+    } catch (e) { S.mode = 'local'; }
+  } else S.mode = 'local';
+  if (S.mode === 'local') {
+    try { localStorage.setItem(LSK + 't', '1'); localStorage.removeItem(LSK + 't'); } catch (e) { S.mode = 'memory'; }
+    if (S.mode === 'local') {
+      applyLoaded(lsGet);
+      lsKeys('diq_periods/').forEach(k => { const x = lsGet(k); if (x && x.period) U.periods[x.period] = x; });
+      lsKeys('diq_actions/').forEach(k => { const x = lsGet(k); if (x && x.id) U.actions[x.id] = x; });
+    }
+  }
+  S.ready = true;
+  $('#store').textContent = { db: 'Saved to your Claude account', local: 'Saved in this browser only', memory: 'Not saved: storage unavailable' }[S.mode];
+  rebuild(); render();
+}
+const chain = {};
+function persist(path, data) {
+  if (S.mode === 'db') {
+    chain[path] = (chain[path] || Promise.resolve()).then(() => data === null ? S.db.doc(path).delete() : S.db.doc(path).set(data)).catch(e => toast('Save failed: ' + ((e && e.message) || e)));
+  } else if (S.mode === 'local') { if (data === null) lsDel(path); else if (!lsSet(path, data)) toast('Browser storage full: change kept for this session only'); }
+}
+const saveA = () => persist('diq/assumptions', { a: U.assumptions });
+const saveU = () => persist('diq/universe', { override: U.universe, edits: U.outletEdits, added: U.added });
+const saveL = () => persist('diq/listings', { upd: U.listingUpd });
+const saveDec = () => persist('diq/decisions', { d: U.decisions });
+const saveAct = id => persist('diq_actions/' + id, U.actions[id]);
+const savePer = P => persist('diq_periods/' + P, U.periods[P] || null);
+function audit(event, detail) { U.audit.push({ at: stamp(), event, detail }); U.audit = U.audit.slice(-300); persist('diq/audit', { log: U.audit }); }
+function guard() { if (!S.ready) { toast('Storage is still connecting. Try again in a moment.'); return false; } return true; }
+
+/* ---------------- helpers: UI ---------------- */
+function toast(t) { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => (el.style.display = 'none'), 3200); }
+function bars(rows, opt = {}) {
+  const max = opt.max || Math.max(1, ...rows.map(r => Math.abs(r.v)));
+  return `<div class="bars">${rows.map(r => `<div class="bar"><span>${esc(r.l)}</span><span class="t"><i class="${r.cls || ''}" style="width:${Math.max(0, Math.min(100, Math.abs(r.v) / max * 100)).toFixed(1)}%"></i></span><span class="x">${esc(r.x)}</span></div>`).join('')}</div>`;
+}
+const opt = (v, sel, l) => `<option value="${esc(v)}"${String(v) === String(sel) ? ' selected' : ''}>${esc(l ?? v)}</option>`;
+const chip = (t, c = '') => `<span class="chip ${esc(c)}">${esc(t)}</span>`;
+function modal(html) { $('#mbody').innerHTML = html; $('#modal').classList.add('open'); $('#mclose').focus(); }
+function closeModal() { $('#modal').classList.remove('open'); }
+function csv(rows) {
+  if (!rows.length) return '';
+  const h = Object.keys(rows[0]);
+  const e = v => { v = v == null ? '' : typeof v === 'number' ? String(Math.round(v * 100) / 100) : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  return '\ufeff' + [h.join(','), ...rows.map(r => h.map(k => e(r[k])).join(','))].join('\n');
+}
+let DL;
+async function download(name, text) {
+  if (!text) { toast('Nothing to export'); return; }
+  try {
+    if (DL === undefined) DL = window.claude && window.claude.use ? await Promise.race([window.claude.use('downloads'), new Promise(r => setTimeout(() => r(null), 5000))]) : null;
+    if (DL) { await DL.save({ filename: name, data: text }); toast('Saved ' + name); return; }
+  } catch (e) { if (e && e.code === 'declined') { toast('Download declined'); return; } if (e && e.code === 'rate_limited') { toast('A download prompt is already open'); return; } }
+  if (!window.claude) { try { const u = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' })); const l = document.createElement('a'); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); toast('Downloaded ' + name); return; } catch (e) { /* fall through to copy */ } }
+  modal(`<h2>${esc(name)}</h2><p class="sub">Downloads are not available in this view. Copy the CSV and paste it into Excel or a text file.</p><div class="row" style="margin:10px 0"><button class="btn" data-a="copy">Copy CSV</button></div><textarea id="copyTxt" style="width:100%;height:50vh;font-size:13px" readonly>${esc(text)}</textarea>`);
+}
+function parseCSV(text) {
+  const first = text.split('\n')[0] || '';
+  const delim = [',', ';', '\t'].sort((a, b) => first.split(b).length - first.split(a).length)[0];
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === delim) { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += ch;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  const clean = rows.filter(r => r.some(c => c.trim() !== ''));
+  if (!clean.length) return [];
+  const h = clean[0].map(x => x.trim());
+  return clean.slice(1).map(r => Object.fromEntries(h.map((k, i) => [k, (r[i] ?? '').trim()])));
+}
+function loadXLSX() {
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload = res; s.onerror = () => rej(new Error('Excel reader failed to load')); document.head.appendChild(s); });
+}
+async function readFile(file) {
+  const buf = await file.arrayBuffer();
+  if (/\.(xlsx|xlsm|xls)$/i.test(file.name)) {
+    await loadXLSX();
+    const wb = window.XLSX.read(buf, { type: 'array' });
+    return window.XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { raw: false, defval: '' }).map(r => Object.fromEntries(Object.entries(r).map(([k, v]) => [String(k).trim(), String(v)])));
+  }
+  let text;
+  try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (e) { text = new TextDecoder('euc-kr').decode(buf); }
+  return parseCSV(text.replace(/^\ufeff/, ''));
+}
+
+/* ---------------- escalations ---------------- */
+function escalations(P) {
+  const md = model(P), ops = md.ops, A = M.A, list = [];
+  const E = (o) => list.push(o);
+  // Data quality
+  for (const k in md.cls) { const c = md.cls[k]; if (c.cls === 'Unverified') E({ id: 'dq-conflict-' + k, cat: 'Data quality', sev: 'High', title: `Sales conflict with confirmed delisting: ${c.o.name}, ${sl(c.sku)}`, impact: `${c.reason}. Listing is held as Unverified and excluded from active distribution.`, need: 'Distributor confirmation of the current listing status.', rec: 'Approve to reinstate the listing as active (sales are genuine). Reject to keep it delisted and treat the sales as unverified.', fx: 'reinstate', key: k }); }
+  for (const p in U.periods) { const m = U.periods[p].meta || {}; if (m.held) E({ id: 'dq-held-' + p + '-' + (m.committed || ''), cat: 'Data quality', sev: 'Medium', title: `${m.held} rows held from ${m.file || 'upload'} (${ml(p)})`, impact: 'Held rows are excluded from distribution and value calculations, so coverage may be understated.', need: 'Corrected rows from the distributor (missing quantities, unknown outlets, unmapped codes).', rec: 'Request a corrected file and re-upload; the period can be replaced with an audit trail.', fx: null }); }
+  const nm = {}; M.u.forEach(o => { const k = o.city + '|' + D.normName(o.name).join(' '); (nm[k] = nm[k] || []).push(o.outletId); });
+  for (const k in nm) if (nm[k].length > 1) E({ id: 'dq-dup-' + nm[k].join('-'), cat: 'Data quality', sev: 'Medium', title: `Possible duplicate outlets: ${nm[k].join(', ')}`, impact: 'Duplicates inflate the universe and can double count gaps.', need: 'Confirm whether these are the same outlet.', rec: 'Mark the duplicate as Not addressable in Market intelligence.', fx: null });
+  // Financial valuation
+  for (const s of D.SKUS) if (!(A.nsr[s] > 0) || !(A.gp[s] > 0)) E({ id: 'fv-missing-' + s, cat: 'Financial valuation', sev: 'High', title: `NSR or GP assumption missing for ${sl(s)}`, impact: 'Opportunities for this SKU are valued at zero.', need: 'Validated NSR per unit and GP margin from Finance.', rec: 'Enter values in Valuation > Assumptions. The app will not invent them.', fx: null });
+  for (const key in md.bm) { const b = md.bm[key]; const dep = ops.filter(x => x.o.tier === b.tier && x.sku === b.sku && isQualOpen(x)); if (A.unitsMethod === 'benchmark' && b.n < A.minBench && dep.length) E({ id: 'fv-bench-' + key + '-' + P, cat: 'Financial valuation', sev: 'Medium', title: `Insufficient comparable outlets: Tier ${b.tier} ${sl(b.sku)} (n=${b.n})`, impact: `${dep.length} opportunities worth ${audk(sum(dep, x => x.v.riskGP))} risk-adjusted GP use the tier assumption instead of observed sales.`, need: 'Sell-out data from more comparable outlets, or a validated tier assumption.', rec: 'Accept tier assumption with Medium/Low confidence until 5+ comparables exist.', fx: null }); }
+  const baseCtx = Object.assign({}, M.ctx, { A: A0, cache: {} });
+  const baseRisk = sum(D.opportunities(baseCtx, P, M.acts).filter(x => QTYPES.includes(x.type)), x => x.v.riskGP);
+  const curRisk = sum(ops.filter(x => QTYPES.includes(x.type)), x => x.v.riskGP);
+  const ref = U.assumptions && U.assumptions._acceptedRisk ? U.assumptions._acceptedRisk : baseRisk;
+  if (ref && Math.abs(curRisk / ref - 1) > A.estChange) E({ id: 'fv-change-' + Math.round(curRisk), cat: 'Financial valuation', sev: 'High', title: `Opportunity value moved ${pct(curRisk / ref - 1)} after assumption changes`, impact: `Risk-adjusted GP ${audk(curRisk)} vs reference ${audk(ref)}. Exceeds the ${pct(A.estChange)} materiality threshold.`, need: 'Finance sign-off on the changed assumptions.', rec: 'Approve to accept the new values as the reference; reject to restore default assumptions.', fx: 'acceptChange', val: curRisk });
+  // Commercial decisions
+  const cov = {}; ops.filter(x => x.type === 'coverage').forEach(x => { (cov[x.o.city] = cov[x.o.city] || []).push(x); });
+  for (const c in cov) { const outlets = new Set(cov[c].map(x => x.o.outletId)).size, cost = outlets * A.actCost.coverage; if (cost >= A.investApproval) E({ id: 'cd-cov-' + c, cat: 'Commercial decision', sev: 'High', title: `Coverage expansion in ${c}: ${outlets} attractive outlets outside distributor coverage`, impact: `Risk-adjusted GP ${audk(sum(cov[c], x => x.v.riskGP))} a year for about ${audk(cost)} activation (illustrative).`, need: 'Management approval of investment and distributor capability.', rec: 'Approve a coverage business case with the distributor; do not sell direct in the meantime.', fx: null }); }
+  const rv = ops.filter(x => x.type === 'review');
+  if (rv.length) E({ id: 'cd-channel', cat: 'Commercial decision', sev: 'Medium', title: `${rv.length} gaps blocked only by channel / brand-fit rule (Bin 407 in hypermarkets)`, impact: 'Not valued. Expansion would conflict with the illustrative price-tier rule.', need: 'Channel strategy decision.', rec: 'Reject (keep the rule). Revisit only with price-realisation evidence.', fx: null });
+  const own = {}; ops.filter(x => x.rec.ownerUnclear && x.material && x.open).forEach(x => { (own[x.o.customerId] = own[x.o.customerId] || []).push(x); });
+  for (const c in own) E({ id: 'cd-owner-' + c, cat: 'Commercial decision', sev: 'Medium', title: `Account ownership unclear for chain ${c} (${own[c].length} material opportunities)`, impact: `${audk(sum(own[c], x => x.v.riskGP))} risk-adjusted GP; chain HQ vs distributor-serviced outlets.`, need: 'Confirm whether KAM or distributor owns these outlets.', rec: 'Assign to the Key Account Manager role for chain-level negotiation.', fx: 'ownerKAM', ids: own[c].map(x => x.id) });
+  const p1 = ops.filter(x => x.priority === 'P1' && x.open && x.status === 'Proposed');
+  if (p1.length) E({ id: 'cd-approve-' + p1.map(x => x.id).join('').length + '-' + p1.length, cat: 'Commercial decision', sev: 'High', title: `${p1.length} critical (P1) opportunities unassigned, awaiting approval`, impact: `${audk(sum(p1, x => x.v.riskGP))} risk-adjusted GP has no accountable owner.`, need: 'Approval of recommended actions and owner roles.', rec: 'Approve all: assign the recommended role and due date to each.', fx: 'approveP1', ids: p1.map(x => x.id) });
+  // Operational
+  ops.filter(x => x.overdue && x.material).forEach(x => E({ id: 'op-overdue-' + x.id + '-' + x.due, cat: 'Operational execution', sev: x.priority === 'P1' ? 'High' : 'Medium', title: `Overdue: ${x.o.name}, ${sl(x.sku)} (due ${x.due})`, impact: `${aud(x.v.riskGP)} risk-adjusted GP at stake; ${D.daysBetween(today, x.due)} days late.`, need: 'Owner update and revised date.', rec: 'Escalate to Country Manager and reset due date by 30 days.', fx: 'extend', ids: [x.id] }));
+  ops.filter(x => x.stalled && x.material && !x.overdue).forEach(x => E({ id: 'op-stall-' + x.id + '-' + x.act.updated, cat: 'Operational execution', sev: 'Medium', title: `Stalled: ${x.o.name}, ${sl(x.sku)} (no update since ${x.act.updated})`, impact: `${aud(x.v.riskGP)} risk-adjusted GP; no progress for ${D.daysBetween(today, x.act.updated)} days.`, need: 'Status confirmation from the owner.', rec: 'Approve to log a check-in today; reject to close the action.', fx: 'checkin', ids: [x.id] }));
+  const mv = md.mv;
+  if (mv.opening && mv.lostConfirmed / mv.opening > A.lossThreshold) E({ id: 'op-loss-' + P, cat: 'Operational execution', sev: 'High', title: `Confirmed losses ${pct(mv.lostConfirmed / mv.opening, 1)} of opening distribution in ${ml(P)}`, impact: `${mv.lostConfirmed} outlet-SKU listings lost vs ${pct(A.lossThreshold)} threshold.`, need: 'Root cause from distributor (delisting reasons, range reviews).', rec: 'Run recovery actions on qualifying lost listings (see Recovery opportunities).', fx: null });
+  ops.filter(x => x.act && ['Approved', 'In progress'].includes(x.status) && md.cls[x.k] && md.cls[x.k].active).forEach(x => { const e = M.ctx.idx[x.k] || {}; const fm = (e._ms || []).find(m => m >= (x.act.identified || '').slice(0, 7)); E({ id: 'op-detect-' + x.id, cat: 'Operational execution', sev: 'Medium', title: `Distribution detected for ${x.o.name}, ${sl(x.sku)} while action is "${x.status}"`, impact: `Sales from ${ml(fm)} suggest the listing is secured. Not counted as realised until confirmed.`, need: 'Owner confirmation that the listing is secured.', rec: `Approve to mark Secured from ${ml(fm)}; validated GP then tracks from actual sales.`, fx: 'secure', ids: [x.id], month: fm }); });
+  return list;
+}
+function applyEsc(e, choice, note) {
+  if (!guard()) return;
+  if (choice === 'approved') {
+    if (e.fx === 'reinstate') { U.listingUpd[e.key] = { status: 'Listed', date: F.period, source: 'Reinstated after review' }; saveL(); }
+    if (e.fx === 'acceptChange') { U.assumptions = Object.assign(U.assumptions || {}, { _acceptedRisk: e.val }); saveA(); }
+    if (e.fx === 'approveP1') e.ids.forEach(id => { const x = findOpp(id); writeAction(id, { status: 'Approved', ownerRole: x.rec.role, due: D.addDays(today, x.rec.dueDays) }); });
+    if (e.fx === 'ownerKAM') e.ids.forEach(id => writeAction(id, { ownerRole: 'KAM' }));
+    if (e.fx === 'extend') e.ids.forEach(id => { const x = findOpp(id); writeAction(id, { due: D.addDays(today, 30), note: ((x.act && x.act.note) || '') + ' [Escalated ' + today + ']' }); });
+    if (e.fx === 'checkin') e.ids.forEach(id => writeAction(id, {}));
+    if (e.fx === 'secure') e.ids.forEach(id => writeAction(id, { status: 'Secured', securedMonth: e.month }));
+  }
+  if (choice === 'rejected') {
+    if (e.fx === 'acceptChange') { U.assumptions = null; saveA(); }
+    if (e.fx === 'checkin') e.ids.forEach(id => writeAction(id, { status: 'Rejected', note: 'Closed after stall review ' + today }));
+  }
+  U.decisions[e.id] = { choice, note: note || '', at: stamp(), title: e.title, cat: e.cat };
+  saveDec(); audit('Escalation ' + choice, e.title + (note ? ' | ' + note : ''));
+  rebuild(); render();
+}
+
+/* ---------------- actions ---------------- */
+function findOpp(id) { return model(F.period).ops.find(x => x.id === id); }
+function writeAction(id, patch) {
+  const x = findOpp(id); if (!x) return;
+  const cur = Object.assign({ type: x.type === 'review' ? 'review' : x.type, identified: today, ownerRole: x.rec.role, due: x.due, status: 'Proposed' }, M.acts[id] || {});
+  const next = Object.assign(cur, patch, { id, updated: today });
+  if (patch.status === 'Secured' && !next.securedMonth) next.securedMonth = today.slice(0, 7);
+  next.log = (next.log || []).concat([{ at: stamp(), patch }]).slice(-20);
+  U.actions[id] = next; M.acts[id] = next; saveAct(id);
+  audit('Action updated', id + ': ' + (Object.entries(patch).map(([k, v]) => k + ' = ' + v).join(', ') || 'check-in'));
+}
+function setAction(id, patch) { if (!guard()) return; writeAction(id, patch); rebuild(); render(); if ($('#modal').classList.contains('open') && $('#mbody [data-trace]')) openOpp(id); }
+
+/* ---------------- render: shell ---------------- */
+function renderFilters() {
+  const uniq = f => [...new Set(M.u.map(f))].sort();
+  $('#filters').innerHTML = `
+  <label class="f">Market<select id="f-market">${uniq(o => o.market).map(v => opt(v, F.market)).join('')}</select></label>
+  <label class="f">Channel<select id="f-channel">${uniq(o => o.channel).map(v => opt(v, F.channel)).join('')}</select></label>
+  <label class="f">Product<select id="f-sku">${opt('All', F.sku, 'Both SKUs')}${D.SKUS.map(s => opt(s, F.sku, sl(s))).join('')}</select></label>
+  <label class="f">City<select id="f-city">${opt('All', F.city, 'All cities')}${uniq(o => o.city).map(v => opt(v, F.city)).join('')}</select></label>
+  <label class="f">Tier<select id="f-tier">${opt('All', F.tier, 'All tiers')}${['A', 'B', 'C'].map(v => opt(v, F.tier, 'Tier ' + v)).join('')}</select></label>
+  <label class="f">Reporting period<select id="f-period">${[...M.months].reverse().map(m => opt(m, F.period, ml(m) + (U.periods[m] ? ' (uploaded)' : ''))).join('')}</select></label>`;
+}
+function render() {
+  if (!M.ctx) return;
+  renderFilters();
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === F.tab));
+  const open = escalations(F.period).filter(e => !U.decisions[e.id]);
+  $('#escB').textContent = open.length || '';
+  document.querySelector('.filters').classList.toggle('hide', F.tab === 'about');
+  const v = { about: vAbout, overview: vOverview, market: vMarket, ingest: vIngest, valuation: vValuation, actions: vActions, tracking: vTracking }[F.tab];
+  $('#view').innerHTML = v();
+  if (F.tab === 'actions' && F.focusEsc) { const el = document.getElementById('esc-' + F.focusEsc); if (el) el.scrollIntoView(); F.focusEsc = null; }
+}
+
+
+/* ---------------- About ---------------- */
+function vAbout() {
+  const K = kpis(F.period);
+  const go = (t, l) => `<button class="btn sm ghost" data-go="${t}">${l}</button>`;
+  const flow = [
+    ['Set the opportunity universe', 'Outlet data from two third-party platforms, Wine Services and Wine Labs, is merged into one de-duplicated universe. Each outlet is scored for attractiveness and checked for fit.', 'market', 'Market intelligence'],
+    ['Overlay our distribution', 'Monthly distributor files are cleaned, translated and matched to the external universe, showing which outlets already stock our wines. Problems are flagged, never silently fixed.', 'ingest', 'Monthly ingestion'],
+    ['Find real gaps', 'The difference between the external universe and our distribution is the white space. Only attractive, reachable outlets count; low-value or off-strategy gaps are excluded.', 'market', 'Market intelligence'],
+    ['Put a value on them', 'Each gap gets an annual sales and gross profit estimate, adjusted for the chance of winning it and the cost of activating it.', 'valuation', 'Valuation'],
+    ['Assign the action', 'Every material gap gets a recommended action, an accountable role and a deadline. Overdue or stalled items are escalated.', 'actions', 'Action centre'],
+    ['Prove the value', 'Value counts as realised only when real sales arrive after the listing is secured. Promises are not counted.', 'tracking', 'Performance tracking']
+  ];
+  const qs = [['Where is our untapped distribution?', 'Qualified gaps across the full external outlet universe, not only accounts the distributor already serves.'], ['How much is it worth?', 'Annual NSR and gross profit, risk-adjusted and net of costs.'], ['What should we do about it?', 'A recommended commercial action for every material gap.'], ['Who is accountable?', 'A named role and due date for each action, with escalation.'], ['Are we capturing the value?', 'Gross profit validated from actual sales, against what was expected.']];
+  const terms = [
+    ['Qualified distribution gap', 'An outlet that is addressable, relevant to luxury red, above the attractiveness floor, consistent with channel strategy and inside distributor coverage, but does not stock the wine.'],
+    ['Potential annual NSR', 'Expected bottles per year at a comparable outlet × net sales revenue per bottle. Gross potential, before risk.'],
+    ['Risk-adjusted GP', 'Potential gross profit × the probability of winning the listing. This is the main ranking measure.'],
+    ['Net economic value (year 1)', 'Risk-adjusted GP after a first-year ramp, less activation, servicing and cannibalisation of our other wine. Shows whether a gap is worth the effort.'],
+    ['Validated incremental GP', 'Gross profit from actual distributor sales after a listing was secured. The only figure treated as realised value.'],
+    ['Priority P1 / P2 / P3', `P1 ≥ ${aud(M.A.highGP)} risk-adjusted GP, P2 ≥ ${aud(M.A.materialGP)}, P3 below. Actions are recommended for P1 and P2 only.`],
+    ['Inactive vs lost', `No purchase for ${M.A.inactiveM} months = inactive (at risk). Lost only after ${M.A.lostM} months or a confirmed delisting. One quiet month is never treated as a loss.`]
+  ];
+  const rhythm = [
+    ['Quarterly', 'Commercial planning', 'Refresh the outlet universe from Wine Services and Wine Labs; review new, closed and re-scored outlets before they enter the opportunity count.'],
+    ['Working day 5', 'Commercial planning', 'Upload the distributor file, resolve data exceptions, commit the month.'],
+    ['Working day 7', 'Country manager, key account and distributor sales leads', 'Update action status, confirm secured listings, clear owner questions.'],
+    ['Working day 10', 'Commercial finance', 'Review valuation assumptions and approve any material change in estimates.'],
+    ['Monthly business review', 'Regional and country leadership', 'Review Exhibits 1–6, decide escalations, re-prioritise resources to P1 gaps.']
+  ];
+  return `
+  <div class="lead">
+    <section class="card">
+      <div class="sub">About this tool · for the management team</div>
+      <p class="finding" style="margin-top:8px">Distribution IQ starts from an independent view of the whole market, measures our distribution against it, and turns the gap into a ranked, costed and owned list of opportunities whose profit we then track.</p>
+      <p class="sub" style="margin-top:12px">The universe of opportunities comes from two third-party intelligence platforms, Wine Services and Wine Labs, not from our own sales records. That matters: distributor reports only show the outlets we already reach, so they cannot reveal the attractive outlets we are missing. By setting the universe externally, then overlaying monthly distributor data, the tool shows where we are absent, what those gaps are worth, who should act, and whether the actions pay back. It starts with premium off-trade in South Korea for Bin 389 and Bin 407 and is built to extend to other markets, channels and wines.</p>
+    </section>
+    <section class="card"><h3>Current picture · ${esc(ml(F.period))}</h3>
+      <div class="kpis two" style="margin-top:12px;border-bottom:0;grid-template-columns:repeat(2,minmax(0,1fr))">${[['Qualified gaps', fmt(K.n)], ['Risk-adjusted GP opportunity', audk(K.risk)], ['Under active pursuit', audk(K.pRisk)], ['Validated GP realised', audk(K.vgp)]].map(k => `<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div></div>`).join('')}</div>
+      <p class="small muted">Synthetic demonstration data. Figures illustrate how the tool works and are not company or market results.</p>
+      <div class="row" style="margin-top:10px">${go('overview', 'Go to executive overview')}</div></section>
+  </div>
+  <div class="exh">The five questions it answers</div>
+  <h2 style="margin-bottom:14px">One view from market opportunity to profit delivered</h2>
+  <div class="qs">${qs.map(q => `<div><b>${q[0]}</b><span>${q[1]}</span></div>`).join('')}</div>
+  <div class="exh">How it works</div>
+  <h2 style="margin-bottom:14px">Six steps, each with its own tab and owner</h2>
+  <div class="flow">${flow.map((f, i) => `<div><span class="n">${i + 1}</span><b>${f[0]}</b><span>${f[1]}</span><div style="margin-top:10px">${go(f[2], f[3])}</div></div>`).join('')}</div>
+  <div class="grid2" style="margin-top:20px">
+    <section class="card"><h3>How to read the numbers</h3><table class="stack"><tbody>${terms.map(t => `<tr><td style="width:34%"><b>${t[0]}</b></td><td>${t[1]}</td></tr>`).join('')}</tbody></table></section>
+    <section class="card"><h3>Built-in safeguards</h3><table><tbody>${[
+      ['Two sources, one universe', 'Wine Services and Wine Labs records are matched into one outlet list. Each outlet keeps its source; conflicting or duplicate records are flagged for review rather than merged silently.'],
+      ['Not every gap is an opportunity', 'Five qualification tests filter out low-value, unreachable or off-strategy outlets before any value is shown.'],
+      ['Estimates are labelled as estimates', 'Every value shows its assumptions and a confidence level. Gross potential and risk-adjusted value are shown separately.'],
+      ['No invented data', 'Missing prices, margins or quantities are flagged for a decision. The tool will not fill them in.'],
+      ['No value until it is real', 'A secured listing counts as realised only after actual sales appear in distributor data.'],
+      ['Decisions stay with management', 'Data conflicts, investment needs, strategy conflicts and overdue actions are escalated with a recommendation to approve, reject or amend.'],
+      ['Full audit trail', 'Uploads, edits, decisions and status changes are logged. Original source records are kept.']
+    ].map(t => `<tr><td style="width:38%"><b>${t[0]}</b></td><td>${t[1]}</td></tr>`).join('')}</tbody></table></section>
+  </div>
+  <section class="card"><h3>Monthly operating rhythm (proposed)</h3><div class="scroll"><table class="stack"><thead><tr><th>When</th><th>Who (role)</th><th>What</th></tr></thead><tbody>${rhythm.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></section>
+  <div class="grid2">
+    <section class="card"><h3>Decisions this supports</h3><table><tbody>${['Where to deploy sales and distributor resources next quarter', 'Whether our distributor covers enough of the external universe, and where to expand coverage', 'Which chain accounts to move into joint business planning', 'Whether a channel rule (such as no Bin 407 in hypermarkets) should change', 'Which actions to stop because the value does not justify the cost'].map(d => `<tr><td>${d}</td></tr>`).join('')}</tbody></table></section>
+    <section class="card"><h3>What is needed to go live</h3><table><tbody>${[
+      ['Validated financials', 'NSR per bottle and GP margin by wine from Finance, replacing the placeholders.'],
+      ['External universe feeds', 'Outlet extracts from Wine Services and Wine Labs, an agreed matching key between the two, a refresh cadence and confirmation of licence terms for internal use.'],
+      ['Attractiveness model', 'Agreed scoring logic using vendor attributes (for example outlet type, price tier, premium wine range), replacing the demo scores.'],
+      ['Distributor files', 'Monthly sell-out files in their native format; the tool maps them.'],
+      ['Ownership rules', 'Confirmation of which roles own which accounts.'],
+      ['Current limits', 'Monthly loads are manual uploads; translation uses a fixed Korean dictionary; data is saved to the owner\'s Claude account.']
+    ].map(t => `<tr><td style="width:34%"><b>${t[0]}</b></td><td>${t[1]}</td></tr>`).join('')}</tbody></table></section>
+  </div>
+  <p class="src">Source: Distribution IQ demonstration build. All outlets, sales and financial figures are synthetic and illustrative.</p>`;
+}
+
+/* ---------------- Overview ---------------- */
+function kpis(P) {
+  const ops = model(P).ops.filter(fx), q = ops.filter(isQualOpen);
+  const pursuit = q.filter(x => ['Assigned', 'Secured'].includes(x.st.stage));
+  const conv = ops.filter(x => ['Active', 'Value realised'].includes(x.st.stage));
+  const od = ops.filter(x => x.overdue);
+  return { ops, q, pursuit, conv, od, n: q.length, nsr: sum(q, x => x.v.potNSR), risk: sum(q, x => x.v.riskGP), pRisk: sum(pursuit, x => x.v.riskGP), vgp: sum(conv, x => x.st.validatedGP), odN: od.length, odV: sum(od, x => x.v.riskGP), net: sum(q, x => x.v.netY1) };
+}
+function vOverview() {
+  const P = F.period, md = model(P), K = kpis(P), ops = K.ops;
+  const prevP = D.addM(P, -1), hasPrev = M.months.includes(prevP);
+  const p1 = K.q.filter(x => x.priority === 'P1'), p3 = K.q.filter(x => x.priority === 'P3');
+  const escs = escalations(P).filter(e => !U.decisions[e.id]);
+  const cats = ['Data quality', 'Financial valuation', 'Commercial decision', 'Operational execution'];
+  // B: coverage by channel
+  const fu = M.u.filter(o => o.market === F.market && o.channel === F.channel && (F.city === 'All' || o.city === F.city) && (F.tier === 'All' || o.tier === F.tier));
+  const skus = F.sku === 'All' ? D.SKUS : [F.sku];
+  const clsNames = [...new Set(fu.map(o => o.cls))].sort();
+  const covRows = clsNames.map(c => { const os = fu.filter(o => o.cls === c && o.status === 'Addressable'); const den = os.length * skus.length; let act = 0; os.forEach(o => skus.forEach(s => { if (md.cls[D.keyOf(o.outletId, s)] && md.cls[D.keyOf(o.outletId, s)].active) act++; })); return { l: c, v: den ? act / den : 0, x: den ? `${pct(act / den)} (${act}/${den})` : 'not addressable' }; });
+  const bySku = D.SKUS.filter(s => skus.includes(s)).map(s => { const a = K.q.filter(x => x.sku === s); return { l: `${sl(s)} · ${a.length} gaps`, v: sum(a, x => x.v.riskGP), x: audk(sum(a, x => x.v.riskGP)), cls: s === 'BIN407' ? 's2' : '' }; });
+  const cities = [...new Set(K.q.map(x => x.o.city))].sort();
+  const byCity = cities.map(c => { const a = K.q.filter(x => x.o.city === c); return { l: `${c} · ${a.length}`, v: sum(a, x => x.v.riskGP), x: audk(sum(a, x => x.v.riskGP)) }; }).sort((a, b) => b.v - a.v);
+  const acc = {}; K.q.forEach(x => { const a = acc[x.o.outletId] || (acc[x.o.outletId] = { o: x.o, risk: 0, skus: [], top: x }); a.risk += x.v.riskGP; a.skus.push(sl(x.sku)); });
+  const accounts = Object.values(acc).sort((a, b) => b.risk - a.risk).slice(0, 8);
+  // C
+  const mv = D.movement(M.ctx, P, fx), mp = hasPrev ? D.movement(M.ctx, prevP, fx) : null;
+  const mvRows = [['Opening active distribution', 'opening'], ['New distribution', 'newD'], ['  of which re-activated', 'reactivated'], ['Moved to inactive (not delisted)', 'toInactive'], ['Lost from active', 'lostFromActive'], ['Closing active distribution', 'closing'], ['Net distribution movement', 'net'], ['Confirmed lost (all, incl. from inactive)', 'lostConfirmed'], ['Inactive accounts (3–5 months)', 'inactive'], ['Outstanding qualified gaps', 'gaps'], ['Unverified', 'unverified']];
+  // D
+  const rank = [...K.q].sort((a, b) => b.v[F.sort] - a.v[F.sort]).slice(0, 12);
+  // E
+  const ac = ops.filter(x => (x.material || x.type === 'review') && x.open && x.status !== 'Rejected').map(x => ({ x, s: (x.overdue ? 4 : 0) + (x.status === 'Proposed' && x.priority === 'P1' ? 3 : 0) + (x.stalled ? 2 : 0) + (x.rec.decision !== '—' ? 1 : 0) })).sort((a, b) => b.s - a.s || b.x.v.riskGP - a.x.v.riskGP).slice(0, 8).map(a => a.x);
+  // F
+  const allQ = ops.filter(x => QTYPES.includes(x.type) && x.st.stage !== 'Rejected');
+  const stg = D.STAGES.map(s => { const a = ops.filter(x => x.st.stage === s); return { s, n: a.length, v: sum(a, x => x.v.riskGP) }; });
+  const vExpected = sum(allQ, x => x.v.riskGP), vPursuit = sum(allQ.filter(x => ['Assigned', 'Secured'].includes(x.st.stage)), x => x.v.riskGP), vSecured = sum(allQ.filter(x => ['Secured', 'Active', 'Value realised'].includes(x.st.stage)), x => x.v.riskGP), vSales = sum(K.conv, x => x.st.actualNSR);
+  const covSorted = covRows.filter(r => r.x !== 'not addressable').sort((a, b) => a.v - b.v);
+  const topCity = byCity[0];
+  if (byCity[0]) byCity[0].cls = 'hi';
+  const t12 = K.risk ? sum(rank, x => x.v.riskGP) / K.risk : 0;
+  const SRC = '<p class="src">Source: Distribution IQ synthetic demonstration data; illustrative assumptions. Not actual market or company performance.</p>';
+  const X = (n, t) => `<div class="exh">Exhibit ${n}</div><h2 style="margin-bottom:14px">${t}</h2>`;
+  const tB = `${covSorted.length ? `Coverage is thinnest in ${esc(covSorted[0].l.toLowerCase())} (${pct(covSorted[0].v)}); ` : ''}${topCity ? `${esc(topCity.l.split(' · ')[0])} holds the largest gap value at ${audk(topCity.v)}` : 'no qualified gaps in this selection'}`;
+  const tC = `Net distribution ${mv.net >= 0 ? 'grew by ' + mv.net : 'fell by ' + (-mv.net)} listings in ${esc(ml(P))}: ${mv.newD} new against ${mv.lostFromActive} lost and ${mv.toInactive} lapsing to inactive`;
+  const tD = `The top ${rank.length} gaps carry ${pct(t12)} of risk-adjusted GP, so effort should concentrate there`;
+  const tE = `${ac.length} actions need management attention; ${K.odN} are overdue with ${audk(K.odV)} of risk-adjusted GP at stake`;
+  const tF = `${audk(K.vgp)} of GP is validated from actual sales, against ${audk(vSecured)} of expected annual value already secured`;
+  return `
+  <div class="lead">
+    <section class="card">
+      <div class="sub">${esc(ml(P))} · ${esc(F.market)} · ${esc(F.channel)} · ${F.sku === 'All' ? 'Bin 389 + Bin 407' : esc(sl(F.sku))}</div>
+      <p class="finding" style="margin-top:8px"><em>${audk(K.risk)}</em> of risk-adjusted annual GP sits in ${K.n} qualified distribution gaps; P1 accounts hold ${pct(K.risk ? sum(p1, x => x.v.riskGP) / K.risk : 0)} of it.</p>
+      <p class="sub" style="margin-top:10px">${econLine(K.q)} Validated GP from converted gaps to date: ${audk(K.vgp)}. All figures are synthetic and illustrative.</p>
+    </section>
+    <section class="card">
+      <div class="sh"><h3>Escalations needing a decision</h3><button class="btn sm ghost" data-go="actions">Open action centre</button></div>
+      ${bars(cats.map(c => { const n = escs.filter(e => e.cat === c).length; return { l: c, v: n, x: String(n) }; }), { max: Math.max(3, ...cats.map(c => escs.filter(e => e.cat === c).length)) })}
+      <div style="margin-top:12px">${escs.filter(e => e.sev === 'High').slice(0, 3).map(e => `<p class="small"><span class="flag">!</span> <a href="#actions" data-esc="${esc(e.id)}">${esc(e.title)}</a></p>`).join('') || '<p class="small muted">No high-severity escalations open.</p>'}</div>
+    </section>
+  </div>
+  <div class="exh">Exhibit 1</div><h2 style="margin-bottom:14px">Executive value overview</h2><div class="kpis" aria-label="Executive value overview">
+    ${[['Qualified distribution opportunities', fmt(K.n), 'Open gaps passing all criteria'], ['Gross annual NSR opportunity', audk(K.nsr), 'Estimate, unrisked'], ['Risk-adjusted annual GP', audk(K.risk), 'Estimate × conversion probability'], ['GP under active pursuit', audk(K.pRisk), `${K.pursuit.length} assigned or secured`], ['Validated incremental GP realised', audk(K.vgp), `Actual sales, ${K.conv.length} converted listings`], ['Overdue actions', `${K.odN} · ${audk(K.odV)}`, 'Count · risk-adjusted GP at stake', K.odN > 0]].map(k => `<div class="kpi${k[3] ? ' hot' : ''}"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join('')}
+  </div>
+  ${X(2, tB)}
+  <div class="grid2">
+    <section class="card"><div class="sh"><h3>Coverage by channel</h3><span class="tag">Active outlet-SKUs / addressable outlet-SKUs</span></div>${bars(covRows, { max: 1 })}${SRC}</section>
+    <section class="card"><div class="sh"><h3>Gaps by product</h3><span class="tag">Risk-adjusted GP</span></div>${bars(bySku)}<div class="sh" style="margin-top:16px"><h3>Opportunities by geography</h3><span class="tag">Risk-adjusted GP · count</span></div>${bars(byCity)}</section>
+  </div>
+  <section class="card"><div class="sh"><h3>Prioritised account opportunities</h3><span class="tag">Outlet totals = sum of SKU rows (no double count)</span></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Outlet</th><th>Tier</th><th>Location</th><th>Missing SKUs</th><th class="num">Risk-adj. GP</th><th>Lead action</th></tr></thead><tbody>
+    ${accounts.map(a => `<tr class="click" tabindex="0" data-opp="${esc(a.top.id)}"><td>${esc(a.o.name)}</td><td>${esc(a.o.tier)}</td><td>${esc(a.o.location)}</td><td>${esc(a.skus.join(', '))}</td><td class="num">${aud(a.risk)}</td><td>${esc(a.top.rec.action)}</td></tr>`).join('')}
+    </tbody></table></div></section>
+  ${X(3, tC)}
+  <section class="card"><div class="sh"><h3>${esc(ml(P))} vs ${hasPrev ? esc(ml(prevP)) : 'no prior period'}</h3><span class="tag">Outlet × SKU listings · bridge ${mv.check ? 'reconciles' : '<b class="flag">does not reconcile</b>'}</span></div>
+    <div class="grid2"><div class="scroll"><table><thead><tr><th>Measure</th><th class="num">${esc(ml(P))}</th><th class="num">${hasPrev ? esc(ml(prevP)) : '—'}</th><th class="num">Change</th></tr></thead><tbody>
+    ${mvRows.map(([l, k]) => `<tr><td>${esc(l)}</td><td class="num"><b>${mv[k]}</b></td><td class="num">${mp ? mp[k] : '—'}</td><td class="num">${mp ? (mv[k] - mp[k] > 0 ? '+' : '') + (mv[k] - mp[k]) : '—'}</td></tr>`).join('')}
+    </tbody></table></div>
+    <div>${bars([{ l: 'Opening', v: mv.opening, x: mv.opening }, { l: '+ New', v: mv.newD, x: '+' + mv.newD, cls: 'hi' }, { l: '− To inactive', v: mv.toInactive, x: '−' + mv.toInactive, cls: 'ghost' }, { l: '− Lost', v: mv.lostFromActive, x: '−' + mv.lostFromActive, cls: 'ghost' }, { l: 'Closing', v: mv.closing, x: mv.closing }])}
+    <p class="small muted" style="margin-top:10px">Rules: active = purchase within ${M.A.inactiveM} months and not delisted. Inactive after ${M.A.inactiveM} months without purchase; lost after ${M.A.lostM} months or a confirmed delisting. One empty month is never treated as a delisting.</p></div></div></section>
+  ${X(4, tD)}
+  <section class="card"><div class="sh"><h3>Largest qualified opportunities</h3><div class="row"><span class="tag">Rank by</span><select id="f-sort">${opt('riskGP', F.sort, 'Risk-adjusted GP')}${opt('netY1', F.sort, 'Net economic value (year 1)')}</select></div></div>
+    ${rankTable(rank)}<p class="small muted">Select a row to trace the opportunity from outlet record to realised GP.</p>${SRC}</section>
+  ${X(5, tE)}
+  <section class="card"><div class="sh"><h3>Actions needing attention</h3><button class="btn sm ghost" data-go="actions">Full register</button></div>${actionTable(ac, true)}</section>
+  ${X(6, tF)}
+  <section class="card">
+    <div class="steps">${stg.map(s => `<div class="${s.n ? 'on' : ''}"><span>${esc(s.s)}</span><b>${s.n}</b>${audk(s.v)}</div>`).join('')}</div>
+    <div style="margin-top:16px">${bars([{ l: 'Expected economic opportunity (annual, risk-adj.)', v: vExpected, x: audk(vExpected), cls: 's2' }, { l: 'Under active pursuit (annual)', v: vPursuit, x: audk(vPursuit), cls: 's2' }, { l: 'Distribution secured (annual expected)', v: vSecured, x: audk(vSecured), cls: 's2' }, { l: 'Actual incremental sales (NSR to date)', v: vSales, x: audk(vSales) }, { l: 'Validated incremental GP (to date)', v: K.vgp, x: audk(K.vgp) }])}</div>
+    <p class="small muted" style="margin-top:10px">Expected values are annualised estimates. Actual and validated values are to date, from distributor sales after the listing was secured, valued at master NSR and GP. A secured listing with no sales is not counted as realised.</p>${SRC}
+  </section>
+  ${buildStatus()}`;
+}
+function econLine(q) {
+  const g = p => q.filter(x => x.priority === p);
+  const y1 = p => sum(g(p), x => x.v.netY1), run = p => sum(g(p), x => x.v.netRun), act = p => sum(g(p), x => x.v.activation);
+  const pb = p => run(p) > 0 ? act(p) / run(p) : Infinity;
+  const pbt = p => isFinite(pb(p)) ? `${pb(p).toFixed(1)} years` : 'never';
+  return `Year-1 net after illustrative activation and servicing costs: P1 ${audk(y1('P1'))}, P2 ${audk(y1('P2'))}, P3 ${audk(y1('P3'))}. Activation pays back in ${pbt('P1')} for P1, ${pbt('P2')} for P2 and ${pbt('P3')} for the P3 tail of ${g('P3').length} gaps${pb('P3') > 2 ? ': fund P1–P2 first and do not chase P3' : ''}.`;
+}
+function rankTable(rows) {
+  return `<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Outlet</th><th>SKU</th><th>Gap</th><th class="num">Annual NSR</th><th class="num">Annual GP</th><th class="num">Risk-adj. GP</th><th class="num">Net Y1</th><th>Confidence</th><th>Priority</th><th>Stage</th></tr></thead><tbody>
+  ${rows.map((x, i) => `<tr class="click" tabindex="0" data-opp="${esc(x.id)}"><td>${i + 1}</td><td>${esc(x.o.name)}<div class="small muted">${esc(x.o.location)} · Tier ${esc(x.o.tier)}</div></td><td>${esc(sl(x.sku))}</td><td>${esc(D.TYPE[x.type].short)}</td><td class="num">${aud(x.v.potNSR)}</td><td class="num">${aud(x.v.potGP)}</td><td class="num"><b>${aud(x.v.riskGP)}</b></td><td class="num">${aud(x.v.netY1)}</td><td>${chip(x.v.confidence, 'est')}</td><td>${chip(x.priority, x.priority)}</td><td>${esc(x.st.stage)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function actionTable(rows, compact) {
+  const roles = Object.keys(M.A.owners);
+  return `<div class="scroll"><table class="stack"><thead><tr><th>Opportunity</th><th class="num">Value at stake</th><th>Recommended action</th><th>Owner (role)</th><th>Due</th><th>Status</th>${compact ? '' : '<th>Decision required</th><th>Note</th><th>Stage</th>'}<th>Flag</th></tr></thead><tbody>
+  ${rows.map(x => `<tr><td><a href="#" data-opp="${esc(x.id)}">${esc(x.id)}</a><div class="small">${esc(x.o.name)} · ${esc(sl(x.sku))}</div></td><td class="num">${x.type === 'review' ? 'Unvalued' : aud(x.v.riskGP)}<div class="small muted">${chip(x.priority, x.priority)}</div></td><td>${esc(x.rec.action)}${compact ? '' : `<div class="small muted">${esc(x.rec.why)}</div>`}</td>
+  <td><select data-act="${esc(x.id)}" data-f="ownerRole" aria-label="Owner">${opt('', x.ownerRole || '', 'Unassigned (rec: ' + roleName(x.rec.role).replace(/ \(.*\)/, '') + ')')}${roles.map(r => opt(r, x.ownerRole || '', M.A.owners[r])).join('')}</select></td>
+  <td><input type="date" value="${esc(x.due)}" data-act="${esc(x.id)}" data-f="due" aria-label="Due date"></td>
+  <td><select data-act="${esc(x.id)}" data-f="status" aria-label="Status">${['Proposed', 'Approved', 'In progress', 'Secured', 'Rejected'].map(s => opt(s, x.status === 'Not actioned' ? 'Proposed' : x.status)).join('')}</select>${x.status === 'Secured' ? `<div class="small"><label>Secured from <input type="month" value="${esc((x.act && x.act.securedMonth) || '')}" data-act="${esc(x.id)}" data-f="securedMonth"></label></div>` : ''}</td>
+  ${compact ? '' : `<td>${esc(x.rec.decision)}</td><td><input type="text" value="${esc((x.act && x.act.note) || '')}" data-act="${esc(x.id)}" data-f="note" aria-label="Note" placeholder="Add note"></td><td>${esc(x.st.stage)}</td>`}
+  <td>${[x.overdue ? chip('Overdue', 'bad') : '', x.stalled ? chip('Stalled', 'warn') : '', x.priority === 'P1' && x.status === 'Proposed' ? chip('Unassigned P1', 'bad') : '', x.rec.ownerUnclear ? chip('Owner unclear', 'warn') : ''].join(' ') || '—'}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+function buildStatus() {
+  const rows = [
+    ['Executive dashboard (sections A–F), filters, drill-down', 'Working', ''],
+    ['Market baseline, qualification rules, editable universe, universe upload', 'Working', ''],
+    ['Monthly CSV / Excel ingestion: structure detection, Korean dictionary translation, code and outlet mapping, duplicates, exceptions with approve/reject/amend, period commit, audit trail', 'Working', 'Translation is a fixed dictionary, not an AI model; unknown Korean words are flagged, not guessed. Excel needs the SheetJS library from cdnjs.'],
+    ['Valuation engine, editable assumptions, sensitivity, CSV reproduction', 'Working', 'All financial inputs are illustrative placeholders, not TWE data.'],
+    ['Action register, status changes, escalations', 'Working', 'Owners are roles, never named people.'],
+    ['Persistence', S.mode === 'db' ? 'Working' : 'Limited', S.mode === 'db' ? 'Changes save to your Claude account and reload on any device.' : 'Saved in this browser only.'],
+    ['Scheduled monthly runs, distributor API feeds, multi-user workflow approvals', 'Not available', 'A static page cannot run on a schedule; upload each month manually.']
+  ];
+  return `<details class="card" style="border-top:2px solid var(--navy);padding:10px 0;margin-top:26px"><summary>Build status, method and limitations</summary><div class="scroll"><table class="stack"><thead><tr><th>Capability</th><th>Status</th><th>Limitation</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r[0])}</td><td>${chip(r[1], r[1] === 'Working' ? 'ok' : 'warn')}</td><td class="small">${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small muted" style="margin-top:8px">Done test: open any opportunity in the ranking, follow outlet record → distribution history → gap → NSR/GP → action → realised GP, then export the register CSV; every value reproduces from the columns in that file.</p></details>`;
+}
+
+/* ---------------- Opportunity trace ---------------- */
+function openOpp(id) {
+  const x = model(F.period).ops.find(o => o.id === id); if (!x) { toast('Opportunity not in this period'); return; }
+  const v = x.v, A = M.A, o = x.o, e = M.ctx.idx[x.k] || {}, e2 = M.ctx.idx[D.keyOf(o.outletId, D.otherSku(x.sku))] || {};
+  const ms = M.months.filter(m => m <= F.period);
+  const roles = Object.keys(A.owners);
+  const st = x.st;
+  modal(`<div data-trace="1"><div class="sub">${esc(x.id)} · ${esc(D.TYPE[x.type].label)}</div><h2 style="margin:4px 0 12px">${esc(o.name)} · ${esc(sl(x.sku))}</h2>
+  <div class="grid2">
+   <section class="card"><h3>1 · Outlet record</h3><table><tbody>${[['Outlet ID', o.outletId], ['Customer ID', o.customerId], ['Local name', o.nameLocal], ['Location', o.location], ['Classification', o.cls + ' · Tier ' + o.tier], ['Attractiveness', o.score + ' / 100'], ['Addressable status', o.status + (o.statusReason ? ' (' + o.statusReason + ')' : '')], ['Distributor coverage', o.coverage], ['Source', o.source]].map(r => `<tr><td class="muted">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></section>
+   <section class="card"><h3>3 · Gap and qualification</h3><p><b>${esc(x.cls)}</b> · ${esc(x.clsReason)}</p><table><tbody>${x.q.checks.map(c => `<tr><td>${c.pass ? chip('Pass', 'ok') : chip('Fail', 'bad')}</td><td>${esc(c.k)}</td><td class="small muted">${esc(c.why)}</td></tr>`).join('')}</tbody></table></section>
+  </div>
+  <section class="card"><h3>2 · Distribution history (units, validated data)</h3><div class="scroll"><table><thead><tr><th>Month</th>${ms.map(m => `<th class="num">${esc(ml(m).slice(0, 3))}</th>`).join('')}</tr></thead><tbody>
+   <tr><td>${esc(sl(x.sku))}</td>${ms.map(m => `<td class="num">${e[m] ? e[m] : '·'}</td>`).join('')}</tr>
+   <tr><td class="muted">${esc(sl(D.otherSku(x.sku)))}</td>${ms.map(m => `<td class="num muted">${e2[m] ? e2[m] : '·'}</td>`).join('')}</tr>
+   <tr><td class="muted">Status</td>${ms.map(m => `<td class="num small">${esc(D.classify(M.ctx, m)[x.k].cls.replace('Qualified gap', 'Gap').replace('Non-qualified gap', 'NQ').replace('Maintained', 'Maint.'))}</td>`).join('')}</tr></tbody></table></div></section>
+  <div class="grid2">
+   <section class="card"><h3>4 · Valuation <span class="est">ESTIMATE · illustrative assumptions</span></h3>${x.type === 'review' ? '<p>Not valued: blocked by channel / brand-fit rule pending a strategy decision. Indicative only:</p>' : ''}
+    <div class="formula">
+     <div><span>Expected units/yr = ${fmt(v.baseUnits)} (${esc(v.unitSource)}) × ${v.scale} scale${A.unitsAdj && A.unitsAdj !== 1 ? ' × ' + A.unitsAdj : ''}</span><b>${fmt(v.units)}</b></div>
+     <div><span>Potential annual NSR = ${fmt(v.units)} × A$${v.nsrU}</span><b>${aud(v.potNSR)}</b></div>
+     <div><span>Potential annual GP = NSR × ${pct(v.gpM, 1)}</span><b>${aud(v.potGP)}</b></div>
+     <div><span>Conversion probability = Tier ${esc(o.tier)} ${A.prob[o.tier]} × ${esc(D.TYPE[x.type === 'review' ? 'acq' : x.type].short)} ${A.typeMult[x.type] ?? 1} (cap 0.9)</span><b>${v.prob}</b></div>
+     <div><span>Risk-adjusted GP = GP × probability</span><b>${aud(v.riskGP)}</b></div>
+    </div>
+    <div class="formula" style="margin-top:10px">
+     <div><span>Year-1 GP = risk-adj. GP × ramp ${A.ramp}</span><b>${aud(v.y1GP)}</b></div>
+     <div><span>− Cannibalisation × ramp (${pct(A.cannib)} of units from ${esc(sl(D.otherSku(x.sku)))}${x.type === 'sku' ? '' : '; n/a'})</span><b>${aud(-v.cannibGP * A.ramp)}</b></div>
+     <div><span>− Activation cost${x.allocNote ? ' (' + esc(x.allocNote) + ')' : ''}</span><b>${aud(-v.activation)}</b></div>
+     <div><span>− Servicing A$${A.svcCost} × probability</span><b>${aud(-v.service)}</b></div>
+     <div><span>Net economic opportunity, year 1</span><b>${aud(v.netY1)}</b></div>
+    </div>
+    <p class="small" style="margin-top:8px">Confidence: ${chip(v.confidence, 'est')} ${esc(v.confWhy.join('; '))}. Priority ${chip(x.priority, x.priority)}, rank ${x.rank}.</p></section>
+   <section class="card"><h3>5 · Recommended action and accountability</h3><p><b>${esc(x.rec.action)}</b></p><p class="small muted">${esc(x.rec.why)}</p><p class="small">Recommended owner: ${esc(roleName(x.rec.role))} · target ${x.rec.dueDays} days · decision: ${esc(x.rec.decision)}</p>
+    <div class="assump" style="margin-top:10px"><div>
+     <div class="ar"><span>Status</span><select data-act="${esc(x.id)}" data-f="status">${['Proposed', 'Approved', 'In progress', 'Secured', 'Rejected'].map(s => opt(s, x.status === 'Not actioned' ? 'Proposed' : x.status)).join('')}</select></div>
+     <div class="ar"><span>Owner role</span><select data-act="${esc(x.id)}" data-f="ownerRole">${opt('', x.ownerRole || '', 'Unassigned')}${roles.map(r => opt(r, x.ownerRole || '', A.owners[r])).join('')}</select></div>
+     <div class="ar"><span>Due</span><input type="date" value="${esc(x.due)}" data-act="${esc(x.id)}" data-f="due"></div>
+     <div class="ar"><span>Secured from</span><input type="month" value="${esc((x.act && x.act.securedMonth) || '')}" data-act="${esc(x.id)}" data-f="securedMonth"></div>
+    </div></div>
+    <h3 style="margin-top:14px">6 · Value realisation</h3>
+    ${st.securedMonth !== undefined || st.validatedGP !== undefined ? `<div class="formula"><div><span>Stage</span><b>${esc(st.stage)}</b></div><div><span>Months since secured (${esc(ml(x.act.securedMonth))})</span><b>${st.monthsEl}</b></div><div><span>Months with sales</span><b>${st.salesMonths}</b></div><div><span>Actual units × A$${v.nsrU} = actual NSR</span><b>${fmt(st.units)} · ${aud(st.actualNSR)}</b></div><div><span>Expected GP to date (potential GP ÷ 12 × months)</span><b>${aud(st.expToDate)}</b></div><div><span>Validated incremental GP (${pct(st.realisation)} of expected)</span><b>${aud(st.validatedGP)}</b></div></div><p class="small muted">${st.stage === 'Value realised' ? 'Three or more months of actual sales: counted as realised.' : 'Fewer than three months of sales: tracked as Active, not yet realised.'} Cannibalisation of the sister SKU is not yet netted from validated GP.</p>` : `<p class="small">Stage: <b>${esc(st.stage)}</b>. No realised value is counted until the listing is secured and actual sales appear in validated distributor data.</p>`}
+    ${x.act && x.act.log ? `<details><summary class="small">Change log (${x.act.log.length})</summary>${x.act.log.map(l => `<div class="small muted">${esc(l.at)} · ${esc(Object.entries(l.patch).map(([k, v]) => k + '=' + v).join(', ') || 'check-in')}</div>`).join('')}</details>` : ''}
+   </section>
+  </div>
+  <div class="row"><button class="btn ghost" data-x="trace" data-id="${esc(x.id)}">Export trace CSV</button></div></div>`);
+}
+
+/* ---------------- Market intelligence ---------------- */
+function vMarket() {
+  const P = F.period, md = model(P);
+  const fu = M.u.filter(o => o.market === F.market && o.channel === F.channel && (F.city === 'All' || o.city === F.city) && (F.tier === 'All' || o.tier === F.tier));
+  const skus = F.sku === 'All' ? D.SKUS : [F.sku];
+  const addr = fu.filter(o => o.status === 'Addressable');
+  const cls = Object.values(md.cls).filter(c => fu.includes(c.o) && skus.includes(c.sku));
+  const active = cls.filter(c => c.active), qg = cls.filter(c => c.cls === 'Qualified gap');
+  const actAddr = active.filter(c => c.o.status === 'Addressable').length;
+  const known = fu.length * skus.length;
+  const stepsQ = [['Known outlet × SKU', c => true], ['Addressable', c => c.q.checks[0].pass], ['Relevant format', c => c.q.checks[0].pass && c.q.checks[1].pass], [`Attractiveness ≥ ${M.A.minScore}`, c => c.q.checks.slice(0, 3).every(z => z.pass)], ['Channel / brand fit', c => c.q.checks.slice(0, 4).every(z => z.pass)], ['RTM feasible', c => c.q.qualified], ['Not yet carrying = qualified gap', c => c.cls === 'Qualified gap']];
+  const funnel = stepsQ.map(([l, f]) => { const n = cls.filter(f).length; return { l, v: n, x: fmt(n) }; });
+  const ops = md.ops.filter(fx);
+  const classes = [...new Set(fu.map(o => o.cls))].sort();
+  const uRows = fu.filter(o => (!F.uQ || (o.name + ' ' + o.nameLocal + ' ' + o.outletId + ' ' + o.location).toLowerCase().includes(F.uQ.toLowerCase())) && (F.uS === 'All' || o.status === F.uS));
+  const clsShort = c => c ? c.cls.replace('Qualified gap', 'Gap').replace('Non-qualified gap', 'Excluded') : '—';
+  return `
+  <h2 style="margin-bottom:12px">Market distribution opportunity snapshot · ${esc(ml(P))}</h2>
+  <div class="kpis">${[['Known outlet universe', fmt(fu.length), 'outlets'], ['Addressable universe', fmt(addr.length), pct(addr.length / (fu.length || 1)) + ' of known'], ['Active distribution', fmt(active.length), 'outlet × SKU listings'], ['Qualified distribution gaps', fmt(qg.length), 'outlet × SKU'], ['Distribution coverage', pct(actAddr / ((addr.length * skus.length) || 1)), 'active / addressable outlet-SKUs'], ['Excluded gaps', fmt(cls.filter(c => c.cls === 'Non-qualified gap').length), 'fail qualification']].map(k => `<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join('')}</div>
+  <div class="grid2">
+   <section class="card"><div class="sh"><h3>Qualification funnel</h3><span class="tag">Not every gap is an opportunity</span></div>${bars(funnel, { max: known || 1 })}
+    <p class="small muted" style="margin-top:10px">Criteria: addressable status, format relevance, attractiveness floor (editable), channel/brand fit (illustrative rule: no Bin 407 in hypermarkets) and route-to-market feasibility (distributor coverage). Gaps failing only RTM become coverage opportunities; failing only brand fit go to a strategy review.</p></section>
+   <section class="card"><div class="sh"><h3>Opportunities by product and channel</h3><span class="tag">Count · risk-adjusted GP</span></div><div class="scroll"><table><thead><tr><th>Channel</th>${skus.map(s => `<th class="num">${esc(sl(s))}</th>`).join('')}</tr></thead><tbody>
+    ${classes.map(c => `<tr><td>${esc(c)}</td>${skus.map(s => { const a = ops.filter(x => x.o.cls === c && x.sku === s && isQualOpen(x)); return `<td class="num">${a.length ? a.length + ' · ' + audk(sum(a, x => x.v.riskGP)) : '—'}</td>`; }).join('')}</tr>`).join('')}
+    </tbody></table></div>
+    <div class="sh" style="margin-top:14px"><h3>By city</h3></div>${bars([...new Set(fu.map(o => o.city))].sort().map(c => { const a = cls.filter(z => z.o.city === c && z.o.status === 'Addressable'); const act = a.filter(z => z.active).length; return { l: c, v: a.length ? act / a.length : 0, x: `${pct(a.length ? act / a.length : 0)} coverage · ${a.filter(z => z.cls === 'Qualified gap').length} gaps` }; }), { max: 1 })}</section>
+  </div>
+  <section class="card"><div class="sh"><h3>Outlet universe (${uRows.length} of ${fu.length})</h3>
+   <div class="row"><input type="search" id="u-q" placeholder="Search outlet, ID, location" value="${esc(F.uQ)}" aria-label="Search outlets"><select id="u-s">${['All', 'Addressable', 'Under review', 'Not addressable'].map(s => opt(s, F.uS, s === 'All' ? 'All statuses' : s)).join('')}</select><button class="btn sm ghost" data-x="universe">Export CSV</button></div></div>
+   <p class="small muted">Edit attractiveness or status to re-qualify gaps; changes are saved and logged. Tier follows score (A ≥ 75, B ≥ 50).</p>
+   <div class="scroll" style="max-height:560px;overflow-y:auto"><table class="stack"><thead><tr><th>Outlet ID</th><th>Outlet</th><th>Location</th><th>Classification</th><th>Score</th><th>Status</th><th>Coverage</th><th>Bin 389</th><th>Bin 407</th></tr></thead><tbody>
+   ${uRows.map(o => `<tr><td>${esc(o.outletId)}</td><td>${esc(o.name)}<div class="small muted">${esc(o.nameLocal)} · ${esc(o.customerId)}</div></td><td>${esc(o.location)}</td><td>${esc(o.cls)} · ${esc(o.tier)}</td><td><input type="number" min="0" max="100" value="${esc(o.score)}" data-oe="${esc(o.outletId)}" data-f="score" aria-label="Attractiveness" style="width:76px"></td><td><select data-oe="${esc(o.outletId)}" data-f="status" aria-label="Status">${['Addressable', 'Under review', 'Not addressable'].map(s => opt(s, o.status)).join('')}</select></td><td>${esc(o.coverage)}</td><td>${esc(clsShort(md.cls[D.keyOf(o.outletId, 'BIN389')]))}</td><td>${esc(clsShort(md.cls[D.keyOf(o.outletId, 'BIN407')]))}</td></tr>`).join('')}
+   </tbody></table></div></section>
+  <section class="card"><h3>Replace or extend the outlet universe</h3>
+   <p class="small">Upload CSV or Excel with columns: Market, Channel, Customer ID, Outlet ID, Outlet name, Outlet location, City, Outlet classification, Commercial attractiveness (0–100), Addressable distribution status, Distributor coverage. Optional: Local name, District, Source (for example Wine Services or Wine Labs). Missing coverage is set to Covered and flagged.</p>
+   <div class="row" style="margin-top:8px"><input type="file" id="ufile" accept=".csv,.xlsx,.xls"><button class="btn sm ghost" data-a="u-restore"${U.universe || Object.keys(U.outletEdits).length || U.added.length ? '' : ' disabled'}>Restore demo universe</button></div>
+   <div id="uprev">${F.uPrev || ''}</div></section>`;
+}
+function parseUniverse(rows) {
+  const key = s => String(s).toLowerCase().replace(/[^a-z]/g, '');
+  const H = { market: 'market', channel: 'channel', customerid: 'customerId', outletid: 'outletId', outletname: 'name', outletlocation: 'location', location: 'location', city: 'city', district: 'district', outletclassification: 'cls', classification: 'cls', commercialattractiveness: 'score', attractiveness: 'score', addressabledistributionstatus: 'status', addressablestatus: 'status', status: 'status', distributorcoverage: 'coverage', coverage: 'coverage', localname: 'nameLocal', source: 'source', vendor: 'source', datasource: 'source' };
+  const errs = [], out = [], seen = new Set();
+  rows.forEach((r, i) => {
+    const o = { source: 'Uploaded universe' };
+    for (const k in r) { const f = H[key(k)]; if (f) o[f] = String(r[k]).trim(); }
+    const n = i + 2;
+    if (!o.outletId) { errs.push(`Row ${n}: missing Outlet ID`); return; }
+    if (seen.has(o.outletId)) { errs.push(`Row ${n}: duplicate Outlet ID ${o.outletId}`); return; }
+    seen.add(o.outletId);
+    o.score = Number(o.score); if (!(o.score >= 0 && o.score <= 100)) { errs.push(`Row ${n}: attractiveness not 0–100`); return; }
+    if (!['Addressable', 'Under review', 'Not addressable'].includes(o.status)) { errs.push(`Row ${n}: status "${o.status || ''}" not recognised`); return; }
+    if (!o.coverage) { o.coverage = 'Covered'; o.statusReason = 'Coverage not supplied; assumed Covered'; }
+    o.market = o.market || D.MARKET; o.channel = o.channel || D.CHANNEL; o.tier = tierOf(o.score); o.nameLocal = o.nameLocal || ''; o.customerId = o.customerId || 'Unknown'; o.cls = o.cls || 'Unclassified';
+    o.city = o.city || (o.location || '').split(',').pop().trim() || 'Unknown'; o.district = o.district || ''; o.location = o.location || o.city; o.name = o.name || o.outletId; o.statusReason = o.statusReason || '';
+    out.push(o);
+  });
+  return { out, errs };
+}
+
+/* ---------------- Ingestion ---------------- */
+function vIngest() {
+  const per = M.months.map(m => ({ m, up: U.periods[m] }));
+  let body = '';
+  if (ING && ING.res) {
+    const r = ING.res, ex = r.exceptions, pending = ex.filter(e => !e.choice).length;
+    const byType = {}; ex.forEach(e => (byType[e.type] = (byType[e.type] || 0) + 1));
+    const tr = r.rows.filter(x => x.name.translated || x.desc.translated).length;
+    const mapped = r.rows.filter(x => x.skuHow).length, oMapped = r.rows.filter(x => x.outlet).length;
+    const exists = r.period && M.months.includes(r.period);
+    const preview = ING.all ? r.rows : r.rows.slice(0, 40);
+    body = `
+    <section class="card"><div class="sh"><h3>2 · File structure detected: ${esc(ING.file)}</h3><span class="tag">${r.rows.length} rows · period ${esc(ml(r.period))}</span></div>
+     ${r.missing.length ? `<p class="flag">Escalation: required fields missing (${esc(r.missing.join(', '))}). The file cannot be processed until columns are supplied.</p>` : ''}
+     <div class="scroll"><table><thead><tr><th>Source column</th><th>Standard field</th><th>Note</th></tr></thead><tbody>${r.headers.map(h => `<tr><td>${esc(h.raw)}</td><td>${h.field ? esc(h.label) : '<span class="flag">Not recognised</span>'}</td><td class="small muted">${h.translated ? 'Korean header translated by dictionary' : ''}</td></tr>`).join('')}</tbody></table></div></section>
+    <div class="grid2">
+     <section class="card"><h3>3 · Data-quality report</h3>${bars([{ l: 'Rows read', v: r.rows.length, x: r.rows.length, cls: 's2' }, { l: 'Clean rows', v: r.stats.clean, x: r.stats.clean, cls: 's2' }, { l: 'Rows translated (KO→EN)', v: tr, x: tr, cls: 's2' }, { l: 'Product codes mapped by dictionary', v: mapped, x: mapped, cls: 's2' }, { l: 'Outlets matched', v: oMapped, x: oMapped, cls: 's2' }, ...Object.entries(byType).map(([k, n]) => ({ l: 'Exception: ' + exLabel(k), v: n, x: n }))], { max: r.rows.length })}
+      <button class="btn sm ghost" style="margin-top:10px" data-x="quality">Export data-quality report</button></section>
+     <section class="card"><h3>6 · Commit validated period</h3>
+      <p>Period <b>${esc(ml(r.period))}</b>. ${pending ? `<span class="flag">${pending} exceptions unresolved</span>: their rows will be held out, not silently included.` : 'All exceptions resolved.'}</p>
+      ${exists ? `<p class="small"><label><input type="checkbox" id="replaceOk"> ${esc(ml(r.period))} already holds validated data. Replace it (the previous version stays in the audit trail).</label></p>` : ''}
+      <div class="row" style="margin-top:10px"><button class="btn acc" data-a="commit"${r.missing.length || !r.period ? ' disabled' : ''}>Commit ${esc(ml(r.period))}</button><button class="btn ghost" data-a="ing-cancel">Discard upload</button></div>
+      ${ING.committed ? `<p class="small" style="margin-top:10px">${chip('Committed', 'ok')} ${esc(ING.committed)}. See the movement report under Executive overview or Performance tracking.</p>` : ''}</section>
+    </div>
+    <section class="card"><div class="sh"><h3>4 · Exception log (${ex.length})</h3><div class="row"><button class="btn sm" data-a="ex-all">Approve all recommended</button><button class="btn sm ghost" data-x="exceptions">Export exception log</button></div></div>
+     <p class="small muted">Nothing is overwritten silently. Each row keeps its original source record; choose a resolution (the recommended option is marked).</p>
+     <div class="scroll"><table class="stack"><thead><tr><th>Row</th><th>Type</th><th>Severity</th><th>Issue</th><th>Commercial impact</th><th>Resolution</th><th>Source record</th></tr></thead><tbody>
+     ${ex.map(e => `<tr><td>${e.row}</td><td>${esc(exLabel(e.type))}</td><td>${chip(e.sev, e.sev + ' sev')}</td><td>${esc(e.issue)}<div class="small muted">Needs: ${esc(e.need)}</div></td><td class="small">${esc(e.impact)}</td><td><select data-ex="${esc(e.id)}" aria-label="Resolution">${opt('', e.choice || '', 'Pending decision')}${e.opts.map(([k, l]) => opt(k, e.choice || '', l + (k === e.rec ? ' (recommended)' : ''))).join('')}</select></td><td class="small muted">${esc(Object.values(e.raw).join(' | '))}</td></tr>`).join('')}
+     </tbody></table></div></section>
+    <section class="card"><div class="sh"><h3>5 · Cleaned and mapped rows</h3><div class="row"><button class="btn sm ghost" data-a="ing-all">${ING.all ? 'Show first 40' : 'Show all ' + r.rows.length}</button><button class="btn sm ghost" data-x="clean">Export cleaned rows</button></div></div>
+     <div class="scroll"><table class="stack"><thead><tr><th>Row</th><th>Month</th><th>Outlet (source → mapped)</th><th>Product (source → SKU)</th><th class="num">Qty</th><th class="num">Value KRW</th><th>Status</th></tr></thead><tbody>
+     ${preview.map(x => `<tr><td>${x.n}</td><td>${esc(x.monthRaw)} → ${esc(x.month || '?')}</td><td>${esc(x.outletRaw || x.nameRaw)}${x.name.translated ? `<div class="small muted">${esc(x.name.text)}</div>` : ''} → ${esc(x.outlet || x.outletSuggest || '?')}</td><td>${esc(x.code)} <span class="small muted">${esc(x.desc.text)}</span> → ${esc(x.sku ? sl(x.sku) : x.skuSuggest ? sl(x.skuSuggest) + '?' : '?')}</td><td class="num">${x.qty == null || isNaN(x.qty) ? '<span class="flag">missing</span>' : fmt(x.qty)}</td><td class="num">${fmt(x.val)}</td><td>${x.issues.filter(i => i !== 'nameMatch').length ? x.issues.filter(i => i !== 'nameMatch').map(i => chip(exLabel(i), 'warn')).join(' ') : chip(x.issues.includes('nameMatch') ? 'Valid · name matched' : 'Valid', 'ok')}</td></tr>`).join('')}
+     </tbody></table></div></section>`;
+  }
+  return `
+  <h2 style="margin-bottom:12px">Monthly data ingestion, cleaning and mapping</h2>
+  <div class="grid2">
+   <section class="card"><h3>1 · Upload distributor sales file</h3>
+    <div class="drop" id="drop"><p>Drop a CSV or Excel file here, or</p><input type="file" id="file" accept=".csv,.xlsx,.xls,.txt"><p class="small muted" style="margin-top:8px">Korean or English headers. UTF-8 or EUC-KR CSV.</p></div>
+    <div class="row" style="margin-top:12px"><button class="btn" data-a="demo-file">Load demo file: ${esc(ml(D.DEMO_MONTH))} (synthetic, deliberately messy)</button><button class="btn ghost sm" data-x="demo">Export raw demo file</button></div></section>
+   <section class="card"><h3>Validated periods</h3><div class="scroll"><table><thead><tr><th>Period</th><th>Source</th><th class="num">Rows</th><th></th></tr></thead><tbody>
+    ${per.slice().reverse().map(p => `<tr><td>${esc(ml(p.m))}</td><td class="small">${p.up ? esc((p.up.meta && p.up.meta.file) || 'Upload') + ' · ' + esc((p.up.meta && p.up.meta.committed) || '') : 'Synthetic history (pre-loaded)'}</td><td class="num">${p.up ? p.up.rows.length : demo.history.filter(r => r.m === p.m).length}</td><td>${p.up ? `<button class="btn sm ghost" data-a="del-period" data-p="${esc(p.m)}">Remove</button>` : ''}</td></tr>`).join('')}
+    </tbody></table></div></section>
+  </div>
+  ${body}
+  <details class="card" style="border-top:2px solid var(--navy);padding:10px 0;margin-top:26px"><summary>Classification rules (outlet × SKU)</summary>
+   <table class="stack"><tbody>${[['New distribution', 'Purchase this period, not active last period (first purchase or re-activation).'], ['Maintained distribution', `Active last period and still active: purchase within the last ${M.A.inactiveM} months. A month with no purchase alone is not a loss.`], ['Inactive distribution', `${M.A.inactiveM} to ${M.A.lostM - 1} months without purchase and no delisting. At risk, not lost.`], ['Lost distribution', `Confirmed delisting (distributor notice or approved remark), or ${M.A.lostM}+ months without purchase.`], ['Qualified distribution gap', 'Never purchased, and passes all five qualification criteria.'], ['Unverified distribution', 'Sales recorded after a confirmed delisting: data conflict held for review.']].map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></details>
+  <section class="card"><div class="sh"><h3>Audit trail</h3><span class="tag">${U.audit.length} events</span></div>
+   ${U.audit.length ? `<div class="scroll" style="max-height:300px;overflow-y:auto"><table><tbody>${U.audit.slice().reverse().map(a => `<tr><td class="small muted" style="white-space:nowrap">${esc(a.at)}</td><td class="small"><b>${esc(a.event)}</b> ${esc(a.detail)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">No changes yet. Uploads, edits, decisions and status changes are logged here.</p>'}</section>`;
+}
+const EXL = { duplicate: 'Duplicate', unmappedCode: 'Unmapped code', outOfScope: 'SKU not in master', unmapped: 'Unmapped product', unknownOutlet: 'Unknown outlet', fuzzyMatch: 'Fuzzy outlet match', ambiguous: 'Ambiguous outlet', missingQty: 'Missing quantity', return: 'Return', otherPeriod: 'Other period', delistRemark: 'Delisting remark', listingConflict: 'Listing conflict', badMonth: 'Bad month', noOutlet: 'No outlet', nameMatch: 'Name matched' };
+const exLabel = k => EXL[k] || k;
+async function startIngest(name, table) {
+  if (!table.length) { toast('No rows found in ' + name); return; }
+  ING = { file: name, res: D.ingest(table, M.u, M.ctx.listings), all: false };
+  audit('File uploaded', `${name}: ${table.length} rows, ${ING.res.exceptions.length} exceptions, period ${ING.res.period}`);
+  render();
+}
+function commitIngest() {
+  if (!guard() || !ING) return;
+  const r = ING.res, P = r.period;
+  if (M.months.includes(P) && !($('#replaceOk') && $('#replaceOk').checked)) { toast('Tick the confirmation to replace the validated period'); return; }
+  const f = D.finalise(r, M.u);
+  const prev = U.periods[P];
+  U.periods[P] = { period: P, rows: f.rows, meta: { file: ING.file, committed: stamp(), rowsRead: r.rows.length, valid: f.rows.length, held: f.held.length, heldDetail: f.held, exceptions: r.exceptions.map(e => ({ row: e.row, type: e.type, sev: e.sev, issue: e.issue, choice: e.choice || 'unresolved', raw: e.raw })) } };
+  Object.assign(U.listingUpd, f.listingUpd);
+  if (f.added.length) { U.added.push(...f.added); saveU(); }
+  savePer(P); if (Object.keys(f.listingUpd).length) saveL();
+  audit('Period committed', `${ml(P)} from ${ING.file}: ${f.rows.length} validated rows, ${f.held.length} held, ${Object.keys(f.listingUpd).length} delistings confirmed, ${f.added.length} outlets added${prev ? '; replaced earlier upload (' + (prev.meta && prev.meta.committed) + ')' : M.months.includes(P) ? '; replaced synthetic history' : ''}`);
+  ING.committed = stamp();
+  F.period = P; rebuild(); render();
+  toast(`${ml(P)} committed: ${f.rows.length} rows`);
+}
+
+/* ---------------- Valuation ---------------- */
+function totalsWith(A) {
+  const ctx = Object.assign({}, M.ctx, { A, cache: {} });
+  const ops = D.opportunities(ctx, F.period, M.acts).filter(x => fx(x) && QTYPES.includes(x.type) && ['Qualified', 'Assigned', 'Secured'].includes(D.stageOf(ctx, x, M.acts[x.id], F.period).stage));
+  return { risk: sum(ops, x => x.v.riskGP), net: sum(ops, x => x.v.netY1), run: sum(ops, x => x.v.netRun), n: ops.length };
+}
+function vValuation() {
+  const P = F.period, md = model(P), A = M.A;
+  const ops = md.ops.filter(fx);
+  const base = totalsWith(A);
+  const drv = [
+    ['NSR per unit', (a, f) => { D.SKUS.forEach(s => (a.nsr[s] *= f)); }],
+    ['GP margin', (a, f) => { D.SKUS.forEach(s => (a.gp[s] = Math.min(0.95, a.gp[s] * f))); }],
+    ['Expected units per outlet', (a, f) => { a.unitsAdj = (a.unitsAdj || 1) * f; }],
+    ['Conversion probability', (a, f) => { a.probAdj = (a.probAdj || 1) * f; }],
+    ['Activation and servicing cost', (a, f) => { for (const k in a.actCost) a.actCost[k] *= f; a.svcCost *= f; }]
+  ].map(([l, fn]) => { const lo = deep(A), hi = deep(A); fn(lo, 0.8); fn(hi, 1.2); const L = totalsWith(lo), H = totalsWith(hi); return { l, lo: L, hi: H }; });
+  const tor = (key) => { const vals = drv.flatMap(d => [d.lo[key], d.hi[key]]).concat(base[key]); const mn = Math.min(...vals), mx = Math.max(...vals), sp = (mx - mn) || 1; return drv.map(d => { const a = Math.min(d.lo[key], d.hi[key]), b = Math.max(d.lo[key], d.hi[key]); return `<div class="bar"><span>${esc(d.l)}</span><span class="t"><i style="left:${((a - mn) / sp * 100).toFixed(1)}%;width:${Math.max(1, (b - a) / sp * 100).toFixed(1)}%"></i><i class="s2" style="left:${((base[key] - mn) / sp * 100).toFixed(1)}%;width:2px"></i></span><span class="x">${audk(d.lo[key])} – ${audk(d.hi[key])}</span></div>`; }).join(''); };
+  const pr = ['P1', 'P2', 'P3'].map(p => { const a = ops.filter(x => x.priority === p && isQualOpen(x)); return { p, n: a.length, nsr: sum(a, x => x.v.potNSR), risk: sum(a, x => x.v.riskGP), net: sum(a, x => x.v.netY1), run: sum(a, x => x.v.netRun) }; });
+  const reg = ops.filter(x => (F.rType === 'All' || x.type === F.rType) && (F.rPrio === 'All' || x.priority === F.rPrio) && (F.rStage === 'All' || x.st.stage === F.rStage) && (!F.rQ || (x.id + ' ' + x.o.name + ' ' + x.o.location).toLowerCase().includes(F.rQ.toLowerCase()))).sort((a, b) => (a.type === 'review') - (b.type === 'review') || b.v[F.sort] - a.v[F.sort]);
+  const num = (path, val, step, lbl) => `<div class="ar"><span>${esc(lbl)}</span><input type="number" step="${step}" value="${esc(val)}" data-as="${esc(path)}" aria-label="${esc(lbl)}"></div>`;
+  return `
+  <h2 style="margin-bottom:6px">Opportunity valuation</h2>
+  <p class="sub" style="margin-bottom:14px">Potential NSR = expected units × NSR/unit. GP = NSR × margin. Risk-adjusted GP = GP × conversion probability. Net (year 1) = risk-adjusted GP × ramp − cannibalisation − activation − servicing. Ranked by ${F.sort === 'riskGP' ? 'risk-adjusted GP' : 'year-1 net value'}.</p>
+  <div class="kpis">${[['Qualified gaps valued', fmt(base.n), ''], ['Risk-adjusted annual GP', audk(base.risk), 'Estimate'], ['Net economic value, year 1', audk(base.net), 'After activation, servicing, cannibalisation'], ['Net run-rate, year 2+', audk(base.run), 'Risk-adj. GP − cannibalisation − servicing'], ['Valuation basis', A.unitsMethod === 'benchmark' ? 'Benchmarks' : 'Assumptions', 'Units per outlet']].map(k => `<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join('')}</div>
+  <div class="grid2">
+   <section class="card"><div class="sh"><h3>Sensitivity: risk-adjusted GP, ±20% per driver</h3><span class="tag">Marker = base ${audk(base.risk)}</span></div><div class="bars">${tor('risk')}</div>
+    <div class="sh" style="margin-top:16px"><h3>Sensitivity: net year-1 value</h3><span class="tag">Base ${audk(base.net)}</span></div><div class="bars">${tor('net')}</div></section>
+   <section class="card"><h3>Value by priority</h3><div class="scroll"><table><thead><tr><th>Priority</th><th class="num">Gaps</th><th class="num">Annual NSR</th><th class="num">Risk-adj. GP</th><th class="num">Net Y1</th><th class="num">Net run-rate</th></tr></thead><tbody>${pr.map(r => `<tr><td>${chip(r.p, r.p)}</td><td class="num">${r.n}</td><td class="num">${audk(r.nsr)}</td><td class="num">${audk(r.risk)}</td><td class="num ${r.net < 0 ? 'flag' : ''}">${audk(r.net)}</td><td class="num">${audk(r.run)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small muted" style="margin-top:8px">P1 ≥ ${aud(A.highGP)}, P2 ≥ ${aud(A.materialGP)} risk-adjusted GP. A negative P3 line means the activation cost outweighs year-1 value at current assumptions.</p>
+    <h3 style="margin-top:14px">Comparable-outlet benchmarks · ${esc(ml(P))}</h3><div class="scroll"><table><thead><tr><th>Tier</th><th>SKU</th><th class="num">Comparables</th><th class="num">Median units/yr</th><th class="num">Fallback</th><th>Used</th></tr></thead><tbody>${Object.values(md.bm).map(b => `<tr><td>${b.tier}</td><td>${esc(sl(b.sku))}</td><td class="num">${b.n}</td><td class="num">${b.median ?? '—'}</td><td class="num">${A.units[b.tier][b.sku]}</td><td>${A.unitsMethod === 'benchmark' && b.n >= A.minBench ? chip('Benchmark', 'ok') : chip('Assumption', 'warn')}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small muted">Median of annualised units (last 6 months × 2) across maintained outlets with 3+ purchase months.</p></section>
+  </div>
+  <section class="card" id="assumptions"><div class="sh"><h3>Assumptions <span class="est">ILLUSTRATIVE PLACEHOLDERS · replace with validated Finance inputs</span></h3><button class="btn sm ghost" data-a="a-reset"${U.assumptions ? '' : ' disabled'}>Reset to defaults</button></div>
+   <div class="assump">
+    <fieldset><legend>Product &amp; financial master (AUD)</legend>${D.SKUS.map(s => num('nsr.' + s, A.nsr[s], 1, sl(s) + ' NSR per unit') + num('gp.' + s, A.gp[s], 0.01, sl(s) + ' GP margin')).join('')}</fieldset>
+    <fieldset><legend>Expected units per outlet per year</legend><div class="ar"><span>Method</span><select data-as="unitsMethod">${opt('benchmark', A.unitsMethod, 'Comparable outlets')}${opt('assumption', A.unitsMethod, 'Tier assumption')}</select></div>${num('minBench', A.minBench, 1, 'Min comparables')}${['A', 'B', 'C'].map(t => D.SKUS.map(s => num(`units.${t}.${s}`, A.units[t][s], 1, `Tier ${t} ${sl(s)} fallback`)).join('')).join('')}</fieldset>
+    <fieldset><legend>Conversion probability</legend>${['A', 'B', 'C'].map(t => num('prob.' + t, A.prob[t], 0.05, 'Tier ' + t)).join('')}${Object.keys(A.typeMult).map(k => num('typeMult.' + k, A.typeMult[k], 0.05, D.TYPE[k].short + ' multiplier')).join('')}</fieldset>
+    <fieldset><legend>Costs, ramp, cannibalisation</legend>${Object.keys(A.actCost).map(k => num('actCost.' + k, A.actCost[k], 50, D.TYPE[k].short + ' activation A$')).join('')}${num('svcCost', A.svcCost, 10, 'Servicing A$/outlet-SKU/yr')}${num('ramp', A.ramp, 0.05, 'Year-1 ramp (share)')}${num('cannib', A.cannib, 0.01, 'Cannibalisation share')}</fieldset>
+    <fieldset><legend>Classification &amp; qualification</legend>${num('inactiveM', A.inactiveM, 1, 'Inactive after (months)')}${num('lostM', A.lostM, 1, 'Lost after (months)')}${num('minScore', A.minScore, 1, 'Attractiveness floor')}</fieldset>
+    <fieldset><legend>Priority &amp; escalation thresholds</legend>${num('highGP', A.highGP, 100, 'P1 risk-adj. GP ≥ A$')}${num('materialGP', A.materialGP, 50, 'Material (P2) ≥ A$')}${num('investApproval', A.investApproval, 500, 'Investment approval ≥ A$')}${num('stallDays', A.stallDays, 5, 'Stalled after (days)')}${num('lossThreshold', A.lossThreshold, 0.01, 'Loss threshold (share)')}${num('estChange', A.estChange, 0.05, 'Material estimate change')}</fieldset>
+    <fieldset><legend>Ownership rules (roles only)</legend>${Object.keys(A.owners).map(k => `<div class="ar"><span>${esc(k)}</span><input type="text" value="${esc(A.owners[k])}" data-as="owners.${esc(k)}" aria-label="Role ${esc(k)}"></div>`).join('')}<p class="small muted">KAM: Tier A and chain JBP. DSM: Tier B/C. CM: coverage. CSP: channel reviews.</p></fieldset>
+   </div></section>
+  <section class="card"><div class="sh"><h3>Prioritised opportunity register (${reg.length})</h3>
+   <div class="row"><input type="search" id="r-q" placeholder="Search" value="${esc(F.rQ)}" aria-label="Search register">
+   <select id="r-type">${opt('All', F.rType, 'All types')}${Object.keys(D.TYPE).map(k => opt(k, F.rType, D.TYPE[k].short)).join('')}</select>
+   <select id="r-prio">${['All', 'P1', 'P2', 'P3', 'Review'].map(p => opt(p, F.rPrio, p === 'All' ? 'All priorities' : p)).join('')}</select>
+   <select id="r-stage">${['All', ...D.STAGES, 'Rejected'].map(p => opt(p, F.rStage, p === 'All' ? 'All stages' : p)).join('')}</select>
+   <select id="f-sort">${opt('riskGP', F.sort, 'Rank: risk-adj. GP')}${opt('netY1', F.sort, 'Rank: net Y1')}</select>
+   <button class="btn sm" data-x="opps">Export register CSV</button></div></div>
+   <div class="scroll" style="max-height:640px;overflow-y:auto"><table class="stack" id="reg"><thead><tr><th>Opportunity</th><th>Outlet</th><th>SKU</th><th>Gap</th><th class="num">Annual NSR</th><th class="num">Annual GP</th><th class="num">Risk-adj. GP</th><th class="num">Net Y1</th><th>Assumptions</th><th>Confidence</th><th>Priority</th><th>Stage</th></tr></thead><tbody>
+   ${reg.map(x => `<tr class="click" tabindex="0" data-opp="${esc(x.id)}"><td>${esc(x.id)}</td><td>${esc(x.o.name)}<div class="small muted">${esc(x.o.city)} · Tier ${esc(x.o.tier)}</div></td><td>${esc(sl(x.sku))}</td><td>${esc(D.TYPE[x.type].short)}<div class="small muted">${esc(x.cls)}</div></td><td class="num">${x.type === 'review' ? '—' : aud(x.v.potNSR)}</td><td class="num">${x.type === 'review' ? '—' : aud(x.v.potGP)}</td><td class="num"><b>${x.type === 'review' ? 'Unvalued' : aud(x.v.riskGP)}</b></td><td class="num">${x.type === 'review' ? '—' : aud(x.v.netY1)}</td><td class="small">${fmt(x.v.units)} u × A$${x.v.nsrU} × ${pct(x.v.gpM)} × p ${x.v.prob}</td><td>${chip(x.v.confidence, 'est')}</td><td>${chip(x.priority, x.priority)}</td><td>${esc(x.st.stage)}</td></tr>`).join('')}
+   </tbody></table></div></section>`;
+}
+
+/* ---------------- Actions ---------------- */
+function vActions() {
+  const P = F.period, ops = model(P).ops.filter(fx);
+  const escs = escalations(P), open = escs.filter(e => !U.decisions[e.id]);
+  const cats = ['Data quality', 'Financial valuation', 'Commercial decision', 'Operational execution'];
+  let rows = ops.filter(x => x.material || x.type === 'review' || x.act);
+  const filt = { open: x => x.open, decision: x => x.open && (x.status === 'Proposed' || x.rec.decision !== '—'), overdue: x => x.overdue, unassigned: x => x.open && x.status === 'Proposed', stalled: x => x.stalled, converted: x => !x.open, all: () => true }[F.aF];
+  rows = rows.filter(filt).sort((a, b) => (b.overdue - a.overdue) || (a.type === 'review') - (b.type === 'review') || b.v.riskGP - a.v.riskGP);
+  const resolved = Object.entries(U.decisions);
+  return `
+  <h2 style="margin-bottom:12px">Commercial action centre</h2>
+  <section class="card"><div class="sh"><h3>Escalations (${open.length} open)</h3><span class="tag">Identify · impact · information needed · recommendation · your decision</span></div>
+   ${cats.map(c => { const a = open.filter(e => e.cat === c); return a.length ? `<h3 style="margin-top:8px">${esc(c)} <span class="muted small">(${a.length})</span></h3>` + a.map(e => `<div class="esc ${esc(e.sev)}" id="esc-${esc(e.id)}"><div class="row" style="justify-content:space-between"><b>${esc(e.title)}</b>${chip(e.sev, e.sev + ' sev')}</div>
+     <dl><dt>Commercial impact</dt><dd>${esc(e.impact)}</dd><dt>Required</dt><dd>${esc(e.need)}</dd><dt>Recommended</dt><dd>${esc(e.rec)}</dd></dl>
+     <div class="row"><button class="btn sm acc" data-esc-do="approved" data-id="${esc(e.id)}">Approve</button><button class="btn sm ghost" data-esc-do="rejected" data-id="${esc(e.id)}">Reject</button><input type="text" placeholder="Amendment or note" id="note-${esc(e.id)}" aria-label="Amendment note" style="flex:1;min-width:180px"><button class="btn sm ghost" data-esc-do="amended" data-id="${esc(e.id)}">Amend</button></div></div>`).join('') : ''; }).join('') || '<p class="muted">No open escalations for this period.</p>'}
+   ${resolved.length ? `<details><summary class="small">Resolved decisions (${resolved.length})</summary><div class="scroll"><table><tbody>${resolved.slice().reverse().map(([id, d]) => `<tr><td class="small muted">${esc(d.at)}</td><td>${chip(d.choice, d.choice === 'approved' ? 'ok' : d.choice === 'rejected' ? 'bad' : 'warn')}</td><td class="small">${esc(d.cat)}: ${esc(d.title || id)}${d.note ? ' · ' + esc(d.note) : ''}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
+  </section>
+  <section class="card"><div class="sh"><h3>Commercial action register (${rows.length})</h3>
+   <div class="row"><select id="a-f">${[['open', 'Open actions'], ['decision', 'Needs decision'], ['overdue', 'Overdue'], ['unassigned', 'Unassigned'], ['stalled', 'Stalled'], ['converted', 'Converted / closed'], ['all', 'All']].map(([k, l]) => opt(k, F.aF, l)).join('')}</select><button class="btn sm ghost" data-x="actions">Export CSV</button></div></div>
+   <p class="small muted">Material opportunities (risk-adjusted GP ≥ ${aud(M.A.materialGP)}) get a recommendation. Owners are roles from the ownership rules; status changes save immediately and are logged.</p>
+   ${actionTable(rows, false)}</section>`;
+}
+
+/* ---------------- Tracking ---------------- */
+function vTracking() {
+  const ms = M.months.filter(m => m <= F.period);
+  const series = ms.map(m => { const mv = D.movement(M.ctx, m, fx); return { m, mv }; });
+  const fu = M.u.filter(o => o.market === F.market && o.channel === F.channel && o.status === 'Addressable' && (F.city === 'All' || o.city === F.city) && (F.tier === 'All' || o.tier === F.tier));
+  const den = fu.length * (F.sku === 'All' ? 2 : 1);
+  const tracked = model(F.period).ops.filter(x => fx(x) && x.act && x.act.status === 'Secured' && x.act.securedMonth);
+  const vg = ms.map(m => { let g = 0, sec = 0, act = 0; tracked.forEach(x => { if (x.act.securedMonth <= m) { sec++; const e = M.ctx.idx[x.k] || {}; let k = 0; for (let mm = x.act.securedMonth; mm <= m; mm = D.addM(mm, 1)) if (e[mm]) { g += e[mm] * x.v.nsrU * x.v.gpM; if (e[mm] > 0) k++; } if (k) act++; } }); return { m, g, sec, act }; });
+  const maxC = Math.max(1, ...series.map(s => Math.max(s.mv.bySku.BIN389.closing, s.mv.bySku.BIN407.closing)));
+  const maxG = Math.max(1, ...vg.map(v => v.g));
+  const realised = tracked.map(x => x).sort((a, b) => (b.st.validatedGP || 0) - (a.st.validatedGP || 0));
+  return `
+  <h2 style="margin-bottom:12px">Monthly performance tracking</h2>
+  <div class="grid2">
+   <section class="card"><div class="sh"><h3>Closing active distribution by SKU</h3><div class="legend"><span><i></i>Bin 389</span><span><i class="s2"></i>Bin 407</span></div></div>
+    <div class="cols">${series.map(s => `<div class="c"><div class="st"><i style="height:${(s.mv.bySku.BIN389.closing / maxC * 100).toFixed(1)}%" title="Bin 389 ${s.mv.bySku.BIN389.closing}"></i><i class="s2" style="height:${(s.mv.bySku.BIN407.closing / maxC * 100).toFixed(1)}%" title="Bin 407 ${s.mv.bySku.BIN407.closing}"></i></div></div>`).join('')}</div>
+    <div class="xl">${series.map(s => `<span>${esc(ml(s.m).slice(0, 3))}</span>`).join('')}</div></section>
+   <section class="card"><div class="sh"><h3>Validated incremental GP, cumulative</h3><span class="tag">From secured listings' actual sales</span></div>
+    <div class="cols">${vg.map(v => `<div class="c"><span class="small">${v.g ? audk(v.g) : ''}</span><div class="st" style="height:auto;flex:1"><i style="height:${(v.g / maxG * 100).toFixed(1)}%;width:60%;max-width:34px"></i></div></div>`).join('')}</div>
+    <div class="xl">${vg.map(v => `<span>${esc(ml(v.m).slice(0, 3))}</span>`).join('')}</div></section>
+  </div>
+  <section class="card"><div class="sh"><h3>Distribution movement history</h3><button class="btn sm ghost" data-x="tracking">Export CSV</button></div>
+   <div class="scroll"><table><thead><tr><th>Measure</th>${series.map(s => `<th class="num">${esc(ml(s.m).slice(0, 3))}${U.periods[s.m] ? '*' : ''}</th>`).join('')}</tr></thead><tbody>
+   ${[['Opening active', 'opening'], ['New', 'newD'], ['To inactive', 'toInactive'], ['Lost from active', 'lostFromActive'], ['Closing active', 'closing'], ['Net movement', 'net'], ['Confirmed lost', 'lostConfirmed'], ['Inactive', 'inactive'], ['Qualified gaps', 'gaps'], ['Unverified', 'unverified']].map(([l, k]) => `<tr><td>${esc(l)}</td>${series.map(s => `<td class="num">${s.mv[k]}</td>`).join('')}</tr>`).join('')}
+   <tr><td>Numeric distribution (addressable)</td>${series.map(s => `<td class="num">${pct(s.mv.closing / (den || 1))}</td>`).join('')}</tr>
+   <tr><td>Secured listings (cumulative)</td>${vg.map(v => `<td class="num">${v.sec}</td>`).join('')}</tr>
+   <tr><td>Converted to sales</td>${vg.map(v => `<td class="num">${v.act}</td>`).join('')}</tr>
+   <tr><td><b>Validated GP to date</b></td>${vg.map(v => `<td class="num"><b>${audk(v.g)}</b></td>`).join('')}</tr>
+   </tbody></table></div><p class="small muted">* uploaded period. First month has no prior period, so opening equals closing activity at that point.</p></section>
+  <section class="card"><div class="sh"><h3>Opportunity conversion and value realised</h3><span class="tag">Actual vs expected, to ${esc(ml(F.period))}</span></div>
+   <div class="scroll"><table class="stack"><thead><tr><th>Opportunity</th><th>Outlet</th><th>SKU</th><th>Secured</th><th>Stage</th><th class="num">Sales months</th><th class="num">Units</th><th class="num">Actual NSR</th><th class="num">Validated GP</th><th class="num">Expected GP to date</th><th class="num">Realisation</th></tr></thead><tbody>
+   ${realised.map(x => `<tr class="click" tabindex="0" data-opp="${esc(x.id)}"><td>${esc(x.id)}</td><td>${esc(x.o.name)}</td><td>${esc(sl(x.sku))}</td><td>${esc(ml(x.act.securedMonth))}</td><td>${esc(x.st.stage)}</td><td class="num">${x.st.salesMonths ?? 0}</td><td class="num">${fmt(x.st.units || 0)}</td><td class="num">${aud(x.st.actualNSR || 0)}</td><td class="num"><b>${aud(x.st.validatedGP || 0)}</b></td><td class="num">${aud(x.st.expToDate || 0)}</td><td class="num">${pct(x.st.realisation)}</td></tr>`).join('') || '<tr><td colspan="11" class="muted">No secured listings yet.</td></tr>'}
+   </tbody></table></div></section>`;
+}
+
+/* ---------------- exports ---------------- */
+function oppRow(x) {
+  const v = x.v, st = x.st;
+  return { 'Opportunity ID': x.id, Market: x.o.market, Channel: x.o.channel, 'Outlet ID': x.o.outletId, Outlet: x.o.name, 'Customer ID': x.o.customerId, City: x.o.city, Tier: x.o.tier, Attractiveness: x.o.score, Product: sl(x.sku), 'Distribution class': x.cls, 'Opportunity type': D.TYPE[x.type].label, 'Base units/yr': v.baseUnits, 'Unit source': v.unitSource, 'Attractiveness scale': v.scale, 'Units adj (sensitivity)': M.A.unitsAdj || 1, 'Expected annual units': v.units, 'NSR per unit AUD': v.nsrU, 'GP margin': v.gpM, 'Potential annual NSR AUD (=units*NSR)': v.potNSR, 'Potential annual GP AUD (=NSR*margin)': v.potGP, 'Conversion probability': v.prob, 'Risk-adjusted GP AUD (=GP*prob)': v.riskGP, 'Year-1 ramp': M.A.ramp, 'Cannibalised GP AUD (annual)': v.cannibGP, 'Activation cost AUD': v.activation, 'Servicing cost AUD (=svc*prob)': v.service, 'Net economic opportunity Y1 AUD (=risk*ramp-cannib*ramp-act-svc)': v.netY1, 'Net run-rate AUD (=risk-cannib-svc)': v.netRun, Confidence: v.confidence, 'Confidence basis': v.confWhy.join('; '), Priority: x.priority, Rank: x.rank, 'Recommended action': x.rec.action, 'Owner role': roleName(x.ownerRole), Status: x.status, Stage: st.stage, 'Due date': x.due, 'Secured month': (x.act && x.act.securedMonth) || '', 'Actual units since secured': st.units ?? '', 'Actual NSR AUD': st.actualNSR ?? '', 'Validated GP AUD': st.validatedGP ?? '', 'Data basis': 'SYNTHETIC / ILLUSTRATIVE', 'Reporting period': F.period };
+}
+function doExport(kind, id) {
+  const P = F.period, md = model(P), ops = md.ops.filter(fx), tag = P;
+  if (kind === 'opps') return download(`distribution-iq-opportunities-${tag}.csv`, csv(ops.map(oppRow)));
+  if (kind === 'actions') return download(`distribution-iq-actions-${tag}.csv`, csv(ops.filter(x => x.material || x.type === 'review' || x.act).map(x => ({ 'Action ID': 'ACT-' + x.id.slice(4), 'Opportunity ID': x.id, Outlet: x.o.name, Product: sl(x.sku), 'Risk-adjusted GP AUD': x.v.riskGP, 'Recommended action': x.rec.action, Reason: x.rec.why, 'Responsible owner (role)': roleName(x.ownerRole), 'Due date': x.due, Status: x.status, 'Completion date': x.status === 'Secured' ? (x.act && x.act.updated) || '' : '', 'Actual performance (units since secured)': x.st.units ?? '', 'Estimated value realised AUD (validated GP)': x.st.validatedGP ?? '', 'Management decision required': x.rec.decision, Overdue: x.overdue ? 'Yes' : '', Stalled: x.stalled ? 'Yes' : '', Note: (x.act && x.act.note) || '', Stage: x.st.stage }))));
+  if (kind === 'universe') return download('distribution-iq-universe.csv', csv(M.u.map(o => ({ Market: o.market, Channel: o.channel, 'Customer ID': o.customerId, 'Outlet ID': o.outletId, 'Outlet name': o.name, 'Local name': o.nameLocal, 'Outlet location': o.location, City: o.city, District: o.district, 'Outlet classification': o.cls, Tier: o.tier, 'Commercial attractiveness': o.score, 'Addressable distribution status': o.status, 'Status reason': o.statusReason, 'Distributor coverage': o.coverage, Source: o.source }))));
+  if (kind === 'tracking') return download('distribution-iq-movement.csv', csv(M.months.map(m => { const mv = D.movement(M.ctx, m, fx); return { Period: m, Opening: mv.opening, New: mv.newD, Reactivated: mv.reactivated, 'To inactive': mv.toInactive, 'Lost from active': mv.lostFromActive, Closing: mv.closing, Net: mv.net, 'Confirmed lost': mv.lostConfirmed, Inactive: mv.inactive, 'Qualified gaps': mv.gaps, Unverified: mv.unverified, 'Bridge reconciles': mv.check ? 'Yes' : 'No' }; })));
+  if (kind === 'demo') return download('distributor-K1-2026-11-SYNTHETIC.csv', '\ufeff' + demo.demoFile);
+  if (kind === 'trace') { const x = md.ops.find(o => o.id === id); const e = M.ctx.idx[x.k] || {}; const r = oppRow(x); M.months.filter(m => m <= P).forEach(m => (r['Units ' + m] = e[m] || 0)); return download(`trace-${id}.csv`, csv([r])); }
+  if (!ING) return toast('Load a file first');
+  if (kind === 'exceptions') return download('distribution-iq-exceptions.csv', csv(ING.res.exceptions.map(e => ({ Row: e.row, Type: exLabel(e.type), Severity: e.sev, Issue: e.issue, Impact: e.impact, Required: e.need, Recommended: e.rec, Decision: e.choice || 'Pending', 'Original record': JSON.stringify(e.raw) }))));
+  if (kind === 'quality') { const r = ING.res; const c = {}; r.exceptions.forEach(e => (c[exLabel(e.type)] = (c[exLabel(e.type)] || 0) + 1)); return download('distribution-iq-data-quality.csv', csv([{ Measure: 'Rows read', Value: r.rows.length }, { Measure: 'Clean rows', Value: r.stats.clean }, { Measure: 'Period', Value: r.period }, ...Object.entries(c).map(([k, v]) => ({ Measure: 'Exception: ' + k, Value: v }))])); }
+  if (kind === 'clean') return download('distribution-iq-cleaned-rows.csv', csv(ING.res.rows.map(x => ({ Row: x.n, Month: x.month, 'Outlet source': x.outletRaw || x.nameRaw, 'Outlet translated': x.name.text, 'Outlet ID': x.outlet || x.outletSuggest || '', 'Product code': x.code, 'Description translated': x.desc.text, SKU: x.sku || x.skuSuggest || '', Quantity: x.qty, 'Value KRW': x.val, Issues: x.issues.map(exLabel).join('; ') }))));
+}
+
+/* ---------------- events ---------------- */
+function setPath(obj, path, val) { const ks = path.split('.'); let o = obj; ks.slice(0, -1).forEach(k => { o[k] = o[k] && typeof o[k] === 'object' ? o[k] : {}; o = o[k]; }); o[ks[ks.length - 1]] = val; }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-t],[data-go],[data-opp],[data-esc],[data-esc-do],[data-a],[data-x]');
+  if (!t) { if (e.target === $('#modal')) closeModal(); return; }
+  if (t.dataset.t) { F.tab = t.dataset.t; history.replaceState(null, '', '#' + F.tab); render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.go) { e.preventDefault(); F.tab = t.dataset.go; history.replaceState(null, '', '#' + F.tab); render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.esc) { e.preventDefault(); F.tab = 'actions'; F.focusEsc = t.dataset.esc; history.replaceState(null, '', '#actions'); render(); return; }
+  if (t.dataset.opp && !e.target.closest('select,input')) { e.preventDefault(); openOpp(t.dataset.opp); return; }
+  if (t.dataset.escDo) { const id = t.dataset.id, ev = escalations(F.period).find(x => x.id === id); if (!ev) return; const note = ($('#note-' + CSS.escape(id)) || {}).value || ''; if (t.dataset.escDo === 'amended' && !note.trim()) { toast('Write the amendment in the note field first'); return; } applyEsc(ev, t.dataset.escDo, note); return; }
+  if (t.dataset.x) { doExport(t.dataset.x, t.dataset.id); return; }
+  const a = t.dataset.a;
+  if (a === 'copy') { const ta = $('#copyTxt'); ta.select(); (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(() => toast('Copied'), () => toast('Select the text and copy it manually')); }
+  if (a === 'demo-file') startIngest(`distributor-K1-${D.DEMO_MONTH}-SYNTHETIC.csv`, parseCSV(demo.demoFile));
+  if (a === 'ex-all') { ING.res.exceptions.forEach(x => { if (!x.choice) x.choice = x.rec; }); audit('Exceptions approved', 'All recommended resolutions applied for ' + ING.file); render(); }
+  if (a === 'ing-all') { ING.all = !ING.all; render(); }
+  if (a === 'ing-cancel') { ING = null; render(); }
+  if (a === 'commit') commitIngest();
+  if (a === 'del-period') { if (!guard()) return; const p = t.dataset.p; if (t.dataset.confirm !== '1') { t.dataset.confirm = '1'; t.textContent = 'Confirm remove'; return; } delete U.periods[p]; savePer(p); audit('Period removed', ml(p) + ' upload removed; synthetic history (if any) restored'); rebuild(); render(); }
+  if (a === 'a-reset') { if (!guard()) return; U.assumptions = null; saveA(); audit('Assumptions reset', 'Restored illustrative defaults'); rebuild(); render(); }
+  if (a === 'u-restore') { if (!guard()) return; if (t.dataset.confirm !== '1') { t.dataset.confirm = '1'; t.textContent = 'Confirm restore'; return; } U.universe = null; U.outletEdits = {}; U.added = []; saveU(); audit('Universe restored', 'Synthetic demo universe restored'); rebuild(); render(); }
+  if (a === 'u-replace') { if (!guard() || !F.uPending) return; U.universe = F.uPending.out; U.outletEdits = {}; U.added = []; saveU(); audit('Universe replaced', `${F.uPending.out.length} outlets from ${F.uPending.file}`); F.uPending = null; F.uPrev = ''; rebuild(); render(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr[data-opp]')) { e.preventDefault(); openOpp(e.target.dataset.opp); } });
+$('#mclose').addEventListener('click', closeModal);
+document.addEventListener('change', async e => {
+  const t = e.target;
+  const fmap = { 'f-market': 'market', 'f-channel': 'channel', 'f-sku': 'sku', 'f-city': 'city', 'f-tier': 'tier', 'f-period': 'period', 'f-sort': 'sort', 'r-type': 'rType', 'r-prio': 'rPrio', 'r-stage': 'rStage', 'a-f': 'aF', 'u-s': 'uS' };
+  if (fmap[t.id]) { F[fmap[t.id]] = t.value; render(); return; }
+  if (t.dataset.act) { const v = t.value; setAction(t.dataset.act, { [t.dataset.f]: t.dataset.f === 'ownerRole' ? (v || null) : v }); return; }
+  if (t.dataset.ex) { const x = ING.res.exceptions.find(z => z.id === t.dataset.ex); x.choice = t.value || null; audit('Exception decision', `Row ${x.row} ${exLabel(x.type)}: ${t.value || 'pending'}`); render(); return; }
+  if (t.dataset.oe) { if (!guard()) return; const id = t.dataset.oe, f = t.dataset.f; const ed = U.outletEdits[id] || (U.outletEdits[id] = {}); if (f === 'score') { const s = Math.max(0, Math.min(100, Number(t.value) || 0)); ed.score = s; ed.tier = tierOf(s); } else ed[f] = t.value; const ad = U.added.find(o => o.outletId === id); if (ad) { Object.assign(ad, ed); delete U.outletEdits[id]; } saveU(); audit('Outlet edited', `${id}: ${f} = ${t.value}`); rebuild(); render(); return; }
+  if (t.dataset.as) { if (!guard()) return; let v = t.type === 'number' ? Number(t.value) : t.value; if (t.type === 'number' && !isFinite(v)) { toast('Enter a number'); return; } const over = U.assumptions ? deep(U.assumptions) : {}; setPath(over, t.dataset.as, v); U.assumptions = over; saveA(); audit('Assumption changed', `${t.dataset.as} = ${v}`); rebuild(); render(); return; }
+  if (t.id === 'file' && t.files[0]) { try { startIngest(t.files[0].name, await readFile(t.files[0])); } catch (err) { toast('Could not read file: ' + err.message); } return; }
+  if (t.id === 'ufile' && t.files[0]) { try { const rows = await readFile(t.files[0]); const p = parseUniverse(rows); F.uPending = Object.assign(p, { file: t.files[0].name }); F.uPrev = `<p style="margin-top:10px">${p.out.length} valid outlets, ${p.errs.length} rejected rows.</p>${p.errs.length ? `<details><summary class="small">Rejected rows</summary>${p.errs.slice(0, 50).map(x => `<div class="small">${esc(x)}</div>`).join('')}</details>` : ''}${p.out.length ? `<button class="btn acc" data-a="u-replace">Replace universe with ${p.out.length} outlets</button>` : ''}`; render(); } catch (err) { toast('Could not read file: ' + err.message); } }
+});
+document.addEventListener('input', e => {
+  const t = e.target, m = { 'r-q': 'rQ', 'u-q': 'uQ' }[t.id];
+  if (!m) return;
+  F[m] = t.value; clearTimeout(F._h); F._h = setTimeout(() => { const pos = t.selectionStart; render(); const n = document.getElementById(t.id); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) { /* ignore */ } } }, 250);
+});
+document.addEventListener('dragover', e => { const d = e.target.closest && e.target.closest('#drop'); if (d) { e.preventDefault(); d.classList.add('on'); } });
+document.addEventListener('drop', async e => { const d = e.target.closest && e.target.closest('#drop'); if (!d) return; e.preventDefault(); d.classList.remove('on'); const f = e.dataTransfer.files[0]; if (f) { try { startIngest(f.name, await readFile(f)); } catch (err) { toast('Could not read file: ' + err.message); } } });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['about', 'overview', 'market', 'ingest', 'valuation', 'actions', 'tracking'].includes(h) && h !== F.tab) { F.tab = h; render(); } });
+addEventListener('claude:export', e => { if (!M.ctx) return; e.detail.setRows('#reg', model(F.period).ops.filter(fx).map(oppRow)); });
+
+/* ---------------- boot ---------------- */
+{ const h = location.hash.slice(1); if (['about', 'overview', 'market', 'ingest', 'valuation', 'actions', 'tracking'].includes(h)) F.tab = h; }
+rebuild(); render();
+initStore();
+}
+
+</script>
+</body>
+</html>
